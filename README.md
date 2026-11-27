@@ -9,6 +9,8 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | Skill | Zweck |
 |---|---|
 | **`lernen`** | Einstieg in jede Lernsitzung: Profil anlegen (Schulart, Bundesland, Klasse), Fach abfragen, Unterlagen und Beispielaufgaben anfordern, Lernmodus wählen, alles speichern und pushen |
+| **`priming`** | Neuer Stoff: Vorwissen aktivieren, Landkarte des Themas aus den Unterlagen bauen, eigene Fragen und Vermutungen sammeln, dann die Unterlagen damit durcharbeiten |
+| **`feynman`** | Verständnis: Thema in eigenen Worten erklären wie für ein jüngeres Kind, Nachfragen, Lücken mit den eigenen Unterlagen schließen, Merkblatt in eigenen Worten |
 | **`schulaufgabe`** | Probeschulaufgaben (45 min) nach dem Stil der Beispielaufgaben erstellen, bearbeiten lassen, korrigieren (Punkte, keine Note) und über die Hinweis-Treppe verbessern |
 | `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Lösung |
 | `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
@@ -22,16 +24,11 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | Schulaufgaben-Vorbereitung | `schulaufgabe` |
 | Üben / Hausaufgaben | in `lernen` (mit Hinweis-Treppe) |
 
-> **Hinweis:** Die Methoden-Skills `priming` und `feynman` sind nicht Teil dieses Repositorys. Sie stammen aus
-> [study-academy/lernskills](https://github.com/study-academy/lernskills) und müssen von dort nach
-> `.claude/skills/priming/` und `.claude/skills/feynman/` kopiert werden.
-
 ## Einrichtung
 
 1. Ein (privates!) Git-Repository für die Lerndaten anlegen und klonen — das ist der Lernordner.
 2. Den Inhalt dieses Repositorys (`.claude/` und `CLAUDE.md`) in den Lernordner kopieren.
-3. `priming` und `feynman` wie oben beschrieben ergänzen.
-4. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
+3. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
    Beim ersten Mal wird das Profil angelegt.
 
 ## Ablage im Lernordner
