@@ -1,0 +1,20 @@
+# Lernordner
+
+Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
+
+- Jede Lernanfrage startet über den Skill **lernen** (`.claude/skills/lernen/SKILL.md`):
+  Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen**.
+- Vor dem Lernen **immer** eine Übersicht der vorhandenen Unterlagen und Beispielaufgaben zeigen,
+  dann vollständige Unterlagen und Beispielaufgaben (Schulbuch, Arbeitsblätter, alte Proben)
+  anfordern — immer mit der Option „Es ist schon alles da". Neue Übungsaufgaben orientieren sich
+  an den Beispielaufgaben.
+- Lernmodi: Neuer Stoff → **priming**, Verständnis → **feynman**,
+  Schulaufgaben-Vorbereitung → **schulaufgabe** (Probeschulaufgabe bearbeiten lassen, dann korrigieren),
+  Üben → Aufgaben nach Beispielaufgaben. Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
+  (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
+- Bei Fehlern in Übungs- und Probeschulaufgaben nie direkt die Lösung nennen, sondern der
+  Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): Lösung erst nach dem 3. Fehlversuch.
+- Probeschulaufgaben: Dauer immer 45 Minuten, Notenschlüssel unbekannt → keine Note, nicht danach fragen.
+- Struktur: `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Sitzungen}/`.
+- Nach jeder Änderung speichern und pushen: `.claude/skills/lernen/scripts/sync.sh "<Nachricht>"`.
+  Nie force-pushen, nichts löschen.

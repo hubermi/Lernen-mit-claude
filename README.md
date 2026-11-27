@@ -1,0 +1,56 @@
+# Lernen mit Claude
+
+Ein Skillset für [Claude Code](https://claude.com/claude-code), das Schülerinnen und Schüler beim Lernen begleitet —
+abgestimmt auf Schulart, Bundesland und Klassenstufe. Alle Informationen und Lernunterlagen werden in einer
+gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Repository gepusht.
+
+## Skills
+
+| Skill | Zweck |
+|---|---|
+| **`lernen`** | Einstieg in jede Lernsitzung: Profil anlegen (Schulart, Bundesland, Klasse), Fach abfragen, Unterlagen und Beispielaufgaben anfordern, Lernmodus wählen, alles speichern und pushen |
+| **`schulaufgabe`** | Probeschulaufgaben (45 min) nach dem Stil der Beispielaufgaben erstellen, bearbeiten lassen, korrigieren (Punkte, keine Note) und über die Hinweis-Treppe verbessern |
+| `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Lösung |
+| `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
+
+### Lernmodi
+
+| Modus | Skill |
+|---|---|
+| Neuer Stoff | `priming` |
+| Verständnis | `feynman` |
+| Schulaufgaben-Vorbereitung | `schulaufgabe` |
+| Üben / Hausaufgaben | in `lernen` (mit Hinweis-Treppe) |
+
+> **Hinweis:** Die Methoden-Skills `priming` und `feynman` sind nicht Teil dieses Repositorys. Sie stammen aus
+> [study-academy/lernskills](https://github.com/study-academy/lernskills) und müssen von dort nach
+> `.claude/skills/priming/` und `.claude/skills/feynman/` kopiert werden.
+
+## Einrichtung
+
+1. Ein (privates!) Git-Repository für die Lerndaten anlegen und klonen — das ist der Lernordner.
+2. Den Inhalt dieses Repositorys (`.claude/` und `CLAUDE.md`) in den Lernordner kopieren.
+3. `priming` und `feynman` wie oben beschrieben ergänzen.
+4. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
+   Beim ersten Mal wird das Profil angelegt.
+
+## Ablage im Lernordner
+
+```
+README.md                  ← Übersicht
+profil.md                  ← Schulart, Bundesland, Klasse, Notizen, Verlauf
+Klasse-08/
+  README.md
+  Mathematik/
+    README.md              ← Themenstand, Lücken, Termine
+    Unterlagen/            ← Hefteinträge, Buchseiten (Foto + Abschrift)
+    Beispielaufgaben/      ← Original-Aufgaben aus Buch, Arbeitsblättern, alten Proben
+    Probeschulaufgaben/    ← aufgaben.md, loesung.md, bearbeitung.md, korrektur.md, verbesserung.md
+    Zusammenfassungen/     ← Merkblätter in eigenen Worten
+    Sitzungen/             ← Lernprotokolle
+```
+
+## Datenschutz
+
+Der Lernordner enthält persönliche Daten eines Kindes (Profil, Hefteinträge, Lernstand).
+Er sollte deshalb **immer in einem privaten Repository** liegen. Dieses Repository enthält nur die Skills.
