@@ -1,7 +1,7 @@
 ---
 name: lernen
-description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.0.0
+description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
+version: 1.1.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -44,7 +44,7 @@ Kurze Fragen, eine Sache nach der anderen.
         ↓
 ⑥ Vollständige Unterlagen + Beispielaufgaben anfordern (IMMER)
         ↓
-⑦ Lernmodus wählen → Priming · Feynman · Probeschulaufgabe · Üben
+⑦ Lernmodus wählen → Priming · Feynman · Probeschulaufgabe · Lernzettel · Üben
         ↓
 ⑧ Unterlagen & Protokoll speichern → commit + push
 ```
@@ -165,6 +165,7 @@ Als Auswahl anbieten: die Fächer, die im aktuellen Klassenordner bereits existi
 │   │   ├── Beispielaufgaben/     ← Original-Aufgaben aus Schulbuch, Arbeitsblättern, alten Proben
 │   │   ├── Probeschulaufgaben/   ← erstellte Probeschulaufgaben inkl. Bearbeitung und Korrektur
 │   │   ├── Zusammenfassungen/    ← erarbeitete Merkblätter, je Thema eine Datei
+│   │   ├── Lernzettel/           ← Stoffübersichten als HTML + PDF zum Drucken/Weiterleiten
 │   │   └── Sitzungen/            ← Lernprotokolle, je Sitzung eine Datei
 │   └── Englisch/
 │       └── …
@@ -185,7 +186,9 @@ Als Auswahl anbieten: die Fächer, die im aktuellen Klassenordner bereits existi
 
 ### Neues Fach
 
-Ordner mit den fünf Unterordnern anlegen (je eine `.gitkeep`, damit Git leere Ordner speichert),
+Ordner mit den fünf Unterordnern `Unterlagen`, `Beispielaufgaben`, `Probeschulaufgaben`,
+`Zusammenfassungen`, `Sitzungen` anlegen (je eine `.gitkeep`, damit Git leere Ordner speichert;
+`Lernzettel/` entsteht erst beim ersten Lernzettel),
 `README.md` des Fachs nach Vorlage erzeugen, das Fach in `Klasse-NN/README.md`, `profil.md`
 und der Wurzel-`README.md` verlinken.
 
@@ -310,7 +313,7 @@ Gelieferte Unterlagen und Beispielaufgaben **sofort** speichern und pushen (sieh
 
 ## Schritt 7 — Lernmodus wählen
 
-Es gibt vier Lernmodi. Den passenden vorschlagen (aus Thema, Stand in der Fach-README und
+Es gibt fünf Lernmodi. Den passenden vorschlagen (aus Thema, Stand in der Fach-README und
 Termin ableiten) und bestätigen lassen:
 
 | Modus | Wann | Wie |
@@ -318,6 +321,7 @@ Termin ableiten) und bestätigen lassen:
 | **Neuer Stoff** | Thema wurde noch nicht gelernt / ist 🔴 neu | Skill **priming** — erst Vorwissen aktivieren, Fragen sammeln, dann gemeinsam die Unterlagen durcharbeiten |
 | **Verständnis** | Thema wurde schon behandelt, soll sitzen | Skill **feynman** — die Person erklärt, Lücken werden aufgedeckt und mit den Unterlagen geschlossen |
 | **Schulaufgaben-Vorbereitung** | Schulaufgabe / Klassenarbeit / Probe steht an | Skill **schulaufgabe** — Probeschulaufgabe erstellen, unter Prüfungsbedingungen bearbeiten lassen, korrigieren |
+| **Lernzettel** | Stoff soll kompakt zusammengefasst werden — zum Wiederholen, Ausdrucken oder Weiterleiten; oft vor einer Schulaufgabe | Skill **lernzettel** — Stoffübersicht aus den vollständigen Unterlagen als A4-PDF |
 | **Üben** | Hausaufgaben, gezieltes Training einzelner Aufgabentypen, Vokabeln | Aufgaben nach den Beispielaufgaben, schrittweise Hilfe zur Selbsthilfe, Fehler wiederholen |
 
 Den gewählten Skill aufrufen und ihm den Kontext mitgeben: Profil, Fach, Thema, Pfade zu
@@ -364,6 +368,12 @@ Verwaltet der Skill **schulaufgabe** in `Probeschulaufgaben/` (Aufgabe, Bearbeit
 
 Wenn ein Merkblatt / eine Zusammenfassung erarbeitet wurde (von der Person selbst formuliert!),
 in `Zusammenfassungen/<thema>.md` speichern oder die bestehende Datei ergänzen.
+
+### Lernzettel
+
+Verwaltet der Skill **lernzettel** in `Lernzettel/` (HTML + PDF, je Erstellung eine Datei mit Datum).
+Lernzettel sind von Claude erstellte Stoffübersichten und ersetzen **nicht** die Merkblätter in
+eigenen Worten unter `Zusammenfassungen/`.
 
 ### Sitzungsprotokoll (am Ende jeder Sitzung)
 
@@ -417,8 +427,8 @@ Gymnasium · Bayern · aktuell Klasse 7 (Schuljahr 2026/27) — Details in [prof
 ## Aufbau
 Pro Klassenstufe ein Ordner, darin pro Fach ein Ordner mit
 `Unterlagen/` (Lernstoff der Schule), `Beispielaufgaben/` (Original-Aufgaben),
-`Probeschulaufgaben/` (Übungs-Schulaufgaben mit Korrektur), `Zusammenfassungen/` (Merkblätter)
-und `Sitzungen/` (Lernprotokolle).
+`Probeschulaufgaben/` (Übungs-Schulaufgaben mit Korrektur), `Zusammenfassungen/` (Merkblätter),
+`Lernzettel/` (Stoffübersichten als PDF) und `Sitzungen/` (Lernprotokolle).
 ```
 
 ---

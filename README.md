@@ -11,8 +11,10 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | **`lernen`** | Einstieg in jede Lernsitzung: Profil anlegen (Schulart, Bundesland, Klasse), Fach abfragen, Unterlagen und Beispielaufgaben anfordern, Lernmodus wählen, alles speichern und pushen |
 | **`priming`** | Neuer Stoff: Vorwissen aktivieren, Landkarte des Themas aus den Unterlagen bauen, eigene Fragen und Vermutungen sammeln, dann die Unterlagen damit durcharbeiten |
 | **`feynman`** | Verständnis: Thema in eigenen Worten erklären wie für ein jüngeres Kind, Nachfragen, Lücken mit den eigenen Unterlagen schließen, Merkblatt in eigenen Worten |
+| **`lernzettel`** | Lernzettel mit zusammenfassender Stoffübersicht aus den vollständigen Unterlagen erstellen — als A4-PDF zum Ausdrucken oder Weiterleiten (kompakt 1 Seite oder ausführlich bis 4 Seiten) |
 | **`schulaufgabe`** | Probeschulaufgaben (45 min) nach dem Stil der Beispielaufgaben erstellen, bearbeiten lassen, korrigieren (Punkte, keine Note) und über die Hinweis-Treppe verbessern |
 | `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Lösung |
+| `lernzettel/scripts/lernzettel-pdf.sh` | HTML-Lernzettel → A4-PDF über Chrome/Chromium/Edge im Headless-Modus |
 | `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
 
 ### Lernmodi
@@ -22,6 +24,7 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | Neuer Stoff | `priming` |
 | Verständnis | `feynman` |
 | Schulaufgaben-Vorbereitung | `schulaufgabe` |
+| Lernzettel (PDF) | `lernzettel` |
 | Üben / Hausaufgaben | in `lernen` (mit Hinweis-Treppe) |
 
 ## Einrichtung
@@ -37,6 +40,8 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
    ```
    Auf einem weiteren Gerät nach dem Klonen: `git submodule update --init`.
    (Alternativ `.claude/` und `CLAUDE.md` einfach in den Lernordner kopieren.)
+   Für PDF-Lernzettel muss auf dem Gerät **Chrome, Chromium oder Edge** installiert sein
+   (ohne Browser entsteht nur die HTML-Datei, die man selbst als PDF drucken kann).
 3. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
    Beim ersten Mal wird das Profil angelegt.
 
@@ -53,6 +58,7 @@ Klasse-08/
     Beispielaufgaben/      ← Original-Aufgaben aus Buch, Arbeitsblättern, alten Proben
     Probeschulaufgaben/    ← aufgaben.md, loesung.md, bearbeitung.md, korrektur.md, verbesserung.md
     Zusammenfassungen/     ← Merkblätter in eigenen Worten
+    Lernzettel/            ← Stoffübersichten als HTML + PDF zum Drucken
     Sitzungen/             ← Lernprotokolle
 ```
 
