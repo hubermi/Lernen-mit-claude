@@ -11,11 +11,13 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 - Lernmodi: Neuer Stoff → **priming**, Verständnis → **feynman**,
   Schulaufgaben-Vorbereitung → **schulaufgabe** (Probeschulaufgabe bearbeiten lassen, dann korrigieren),
   Lernzettel/Stoffübersicht als PDF → **lernzettel** (nur aus den vollständigen Unterlagen),
+  Lernplan bis zur Prüfung → **lernplan** (Themen, Aufgaben, Schwierigkeit, Termin, Zeit je Tag abfragen;
+  laufenden Plan zu Sitzungsbeginn berücksichtigen und abhaken),
   Üben → Aufgaben nach Beispielaufgaben. Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
   (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
 - Bei Fehlern in Übungs- und Probeschulaufgaben nie direkt die Lösung nennen, sondern der
   Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): Lösung erst nach dem 3. Fehlversuch.
 - Probeschulaufgaben: Dauer immer 45 Minuten, Notenschlüssel unbekannt → keine Note, nicht danach fragen.
-- Struktur: `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Lernzettel,Sitzungen}/`.
+- Struktur: `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Lernzettel,Lernplan,Sitzungen}/`.
 - Nach jeder Änderung speichern und pushen: `.claude/skills/lernen/scripts/sync.sh "<Nachricht>"`.
   Nie force-pushen, nichts löschen.

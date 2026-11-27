@@ -12,9 +12,10 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | **`priming`** | Neuer Stoff: Vorwissen aktivieren, Landkarte des Themas aus den Unterlagen bauen, eigene Fragen und Vermutungen sammeln, dann die Unterlagen damit durcharbeiten |
 | **`feynman`** | Verständnis: Thema in eigenen Worten erklären wie für ein jüngeres Kind, Nachfragen, Lücken mit den eigenen Unterlagen schließen, Merkblatt in eigenen Worten |
 | **`lernzettel`** | Lernzettel mit zusammenfassender Stoffübersicht aus den vollständigen Unterlagen erstellen — als A4-PDF zum Ausdrucken oder Weiterleiten (kompakt 1 Seite oder ausführlich bis 4 Seiten) |
+| **`lernplan`** | Lernplan bis zur Schulaufgabe: Themen und Übungsaufgaben vorgeben, Schwierigkeit je Thema, Termin und verfügbare Zeit je Tag abfragen → Tagesplan mit Wiederholungen, Probeschulaufgabe und Wiederholungstag; wird in späteren Sitzungen abgehakt und angepasst, optional als PDF |
 | **`schulaufgabe`** | Probeschulaufgaben (45 min) nach dem Stil der Beispielaufgaben erstellen, bearbeiten lassen, korrigieren (Punkte, keine Note) und über die Hinweis-Treppe verbessern |
 | `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Lösung |
-| `lernzettel/scripts/lernzettel-pdf.sh` | HTML-Lernzettel → A4-PDF über Chrome/Chromium/Edge im Headless-Modus |
+| `lernzettel/scripts/lernzettel-pdf.sh` | HTML → A4-PDF über Chrome/Chromium/Edge im Headless-Modus (für Lernzettel und Lernpläne) |
 | `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
 
 ### Lernmodi
@@ -25,6 +26,7 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | Verständnis | `feynman` |
 | Schulaufgaben-Vorbereitung | `schulaufgabe` |
 | Lernzettel (PDF) | `lernzettel` |
+| Lernplan bis zur Prüfung | `lernplan` |
 | Üben / Hausaufgaben | in `lernen` (mit Hinweis-Treppe) |
 
 ## Einrichtung
@@ -40,7 +42,7 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
    ```
    Auf einem weiteren Gerät nach dem Klonen: `git submodule update --init`.
    (Alternativ `.claude/` und `CLAUDE.md` einfach in den Lernordner kopieren.)
-   Für PDF-Lernzettel muss auf dem Gerät **Chrome, Chromium oder Edge** installiert sein
+   Für PDF-Lernzettel und -Lernpläne muss auf dem Gerät **Chrome, Chromium oder Edge** installiert sein
    (ohne Browser entsteht nur die HTML-Datei, die man selbst als PDF drucken kann).
 3. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
    Beim ersten Mal wird das Profil angelegt.
@@ -59,6 +61,7 @@ Klasse-08/
     Probeschulaufgaben/    ← aufgaben.md, loesung.md, bearbeitung.md, korrektur.md, verbesserung.md
     Zusammenfassungen/     ← Merkblätter in eigenen Worten
     Lernzettel/            ← Stoffübersichten als HTML + PDF zum Drucken
+    Lernplan/              ← Lernpläne bis zur Prüfung (zum Abhaken, optional PDF)
     Sitzungen/             ← Lernprotokolle
 ```
 

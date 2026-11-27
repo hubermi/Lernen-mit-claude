@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Vorlage für den Lernplan zum Ausdrucken. Kopieren, Platzhalter {{…}} ersetzen,
+     je Lernblock eine Zeile. Tage mit mehreren Blöcken: Tag/Datum nur in der ersten Zeile,
+     class="new-day" an die erste Zeile jedes Tages. Druckformat A4 quer, Ziel 1 Seite. -->
+<title>Lernplan {{Fach}} – {{Prüfung}}</title>
+<style>
+  @page { size: A4 landscape; margin: 11mm 12mm 12mm 12mm; }
+  :root {
+    --ink: #1f2328; --muted: #5b6470; --line: #d0d7de;
+    --accent: #1f5fa8; --accent-soft: #e8f0fa;
+    --exam: #9a3412; --exam-soft: #fff1e6; --free: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--ink); background: #fff;
+         font: 10pt/1.35 "Noto Sans", "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+           border-bottom: 2.5pt solid var(--accent); padding-bottom: 4pt; margin-bottom: 7pt; }
+  header h1 { margin: 0; font-size: 16pt; color: var(--accent); }
+  header .sub { font-size: 9.5pt; color: var(--muted); margin-top: 2pt; }
+  header .meta { text-align: right; font-size: 9pt; color: var(--muted); }
+  header .meta b { color: var(--exam); font-size: 11pt; }
+  .layout { display: grid; grid-template-columns: 1fr 62mm; gap: 9pt; align-items: start; }
+  h2 { font-size: 11pt; color: var(--accent); margin: 0 0 3pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { border-bottom: 0.75pt solid var(--line); padding: 2.2pt 4pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); border-bottom: 1pt solid var(--accent); }
+  tr { break-inside: avoid; }
+  tr.new-day td { border-top: 1.25pt solid #9aa4ae; }
+  tr.free td { background: var(--free); color: var(--muted); }
+  tr.exam td { background: var(--exam-soft); font-weight: bold; color: var(--exam); }
+  td.box { width: 7mm; text-align: center; font-size: 11pt; }
+  td.day { width: 9mm; font-weight: bold; } td.date { width: 13mm; } td.time { width: 17mm; white-space: nowrap; }
+  td.topic { width: 34mm; font-weight: bold; }
+  .side > div { border: 0.75pt solid var(--line); border-radius: 3pt; padding: 4pt 6pt; margin-bottom: 6pt; }
+  .side table { font-size: 8.5pt; }
+  .tag { display: inline-block; padding: 0 4pt; border-radius: 6pt; font-size: 8pt; font-weight: bold; }
+  .neu { background: #fde2e2; color: #9b1c1c; } .schwer { background: #fde8d7; color: #9a3412; }
+  .mittel { background: #fef6d8; color: #854d0e; } .leicht { background: #e3f4e8; color: #166534; }
+  .tips { font-size: 8.5pt; } .tips ul { margin: 0; padding-left: 12pt; }
+  footer { margin-top: 6pt; font-size: 8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Mein Lernplan: {{Fach}}</h1>
+    <div class="sub">Klasse {{N}} · {{Schulart}}, {{Bundesland}} · erstellt am {{TT.MM.JJJJ}}</div>
+  </div>
+  <div class="meta">{{Schulaufgabe}} am<br><b>{{Wochentag, TT.MM.JJJJ}}</b></div>
+</header>
+
+<div class="layout">
+  <div>
+    <h2>Plan</h2>
+    <table>
+      <tr><th>✓</th><th>Tag</th><th>Datum</th><th>Zeit</th><th>Thema</th><th>Was genau</th></tr>
+      <tr class="new-day"><td class="box">☐</td><td class="day">{{Fr}}</td><td class="date">{{28.11.}}</td><td class="time">{{45 min}}</td><td class="topic">{{Thema}}</td><td>{{Methode / Aufgaben}}</td></tr>
+      <tr><td class="box">☐</td><td class="day"></td><td class="date"></td><td class="time">{{30 min}}</td><td class="topic">{{Thema}}</td><td>{{…}}</td></tr>
+      <tr class="new-day free"><td class="box">–</td><td class="day">{{So}}</td><td class="date">{{30.11.}}</td><td class="time">frei</td><td class="topic"></td><td></td></tr>
+      <tr class="new-day exam"><td class="box">★</td><td class="day">{{Fr}}</td><td class="date">{{12.12.}}</td><td class="time"></td><td class="topic">{{Schulaufgabe}}</td><td>Viel Erfolg!</td></tr>
+    </table>
+  </div>
+
+  <div class="side">
+    <div>
+      <h2>Themen</h2>
+      <table>
+        <tr><th>Thema</th><th>Gefühlt</th><th>Zeit</th></tr>
+        <tr><td>{{Thema}}</td><td><span class="tag schwer">schwer</span></td><td>{{3 h 15}}</td></tr>
+      </table>
+    </div>
+    <div class="tips">
+      <h2>So klappt's</h2>
+      <ul>
+        <li>Handy weg, Timer stellen</li>
+        <li>Nach jedem Block 5–10 min Pause</li>
+        <li>Erledigt? Kästchen abhaken ✓</li>
+        <li>Etwas ausgefallen? Nicht schlimm — beim nächsten Lernen Plan anpassen lassen</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>{{Extra, wenn Zeit bleibt: …}}</footer>
+
+</body>
+</html>
