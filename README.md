@@ -27,7 +27,16 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 ## Einrichtung
 
 1. Ein (privates!) Git-Repository für die Lerndaten anlegen und klonen — das ist der Lernordner.
-2. Den Inhalt dieses Repositorys (`.claude/` und `CLAUDE.md`) in den Lernordner kopieren.
+2. Dieses Repository als Submodul einbinden und die Skills verlinken (empfohlen — so bleiben die
+   Skills automatisch aktuell, `sync.sh --pull` holt bei jedem Sitzungsstart die neueste Fassung):
+   ```bash
+   git submodule add https://github.com/hubermi/Lernen-mit-claude.git skillset
+   mkdir -p .claude && ln -s ../skillset/.claude/skills .claude/skills
+   echo "@skillset/CLAUDE.md" > CLAUDE.md
+   git add -A && git commit -m "Lern-Skillset eingebunden" && git push
+   ```
+   Auf einem weiteren Gerät nach dem Klonen: `git submodule update --init`.
+   (Alternativ `.claude/` und `CLAUDE.md` einfach in den Lernordner kopieren.)
 3. Im Lernordner Claude Code starten und schreiben: **„Ich will lernen."**
    Beim ersten Mal wird das Profil angelegt.
 

@@ -9,6 +9,15 @@ cd "$ROOT"
 
 has_remote() { git remote get-url origin >/dev/null 2>&1; }
 
+update_skills() {
+  # Skills als Git-Submodul eingebunden? Dann neueste Fassung holen.
+  if [[ -f .gitmodules ]]; then
+    git submodule update --init --remote --quiet \
+      && echo "OK: Skills aktualisiert." \
+      || echo "WARNUNG: Skills konnten nicht aktualisiert werden – nutze lokale Fassung."
+  fi
+}
+
 if [[ "${1:-}" == "--pull" ]]; then
   if has_remote; then
     git pull --rebase --autostash --quiet && echo "OK: Stand aktualisiert." \
@@ -16,6 +25,7 @@ if [[ "${1:-}" == "--pull" ]]; then
   else
     echo "HINWEIS: Kein Remote 'origin' konfiguriert."
   fi
+  update_skills
   exit 0
 fi
 
