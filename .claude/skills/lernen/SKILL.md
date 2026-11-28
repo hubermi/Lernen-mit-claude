@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.9.0
+version: 2.0.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -28,6 +28,13 @@ Dieser Skill ist der **Startpunkt** des Lern-Skillsets. Er sorgt dafür, dass
 Kurze Fragen, eine Sache nach der anderen.
 
 **Prinzip:** Was einmal gesagt wurde, muss nie wieder gefragt werden. Alles Wichtige landet in einer Datei.
+
+**Das Gedächtnis ist das Git-Repository, nicht der Kontext.** Lernfortschritt, Zwischenstände,
+Ergebnisse der Lernstandsanalyse, Pläne und was schon gelernt wurde stehen **immer** in Dateien und
+sind gepusht — so, dass eine **neue Sitzung mit leerem Kontext** (nach `/clear`, auf einem anderen
+Gerät, nach Abbruch) genau dort weitermachen kann. Nichts wird „im Kopf behalten"; zu Beginn wird
+der Stand **aus den Dateien** gelesen, nicht aus dem Gesprächsverlauf. Details: Schritt 8,
+*Zwischenstände*.
 
 ---
 
@@ -239,7 +246,13 @@ und der Wurzel-`README.md` verlinken.
 
 ### Bestehendes Fach
 
-Lies `Klasse-NN/<Fach>/README.md` und die **letzten 1–3 Sitzungsprotokolle**. Fasse in 1–2 Sätzen zusammen,
+Lies `Klasse-NN/<Fach>/README.md` und die **letzten 1–3 Sitzungsprotokolle**.
+
+**Unterbrochene Sitzung?** Steht in einem Protokoll (auch `Klasse-NN/Wiederholung/Sitzungen/`)
+noch `**Status:** läuft`, wurde die Sitzung nicht abgeschlossen. Dann anbieten, genau dort
+weiterzumachen („Letztes Mal haben wir bei Aufgabe 4 aufgehört — weitermachen?"). Bei Ja das
+Protokoll weiterführen (gleiche Datei), bei Nein es mit dem vorhandenen Stand als `abgebrochen`
+abschließen (Lernstandsanalyse und Wiederholungsplan trotzdem nachtragen). Fasse in 1–2 Sätzen zusammen,
 wo ihr zuletzt standet, und erwähne offene Lücken oder anstehende Termine:
 
 > „Letztes Mal habt ihr Bruchrechnung geübt — beim Kürzen hat es noch gehakt. Die Schulaufgabe ist in 5 Tagen."
@@ -447,6 +460,30 @@ woran ihr als Nächstes arbeitet.
 **Grundsatz:** Speichern, sobald etwas Neues entstanden ist — nicht erst am Ende.
 Eine Sitzung kann jederzeit abbrechen.
 
+### Zwischenstände (gilt für ALLE Skills und Modi)
+
+Das Sitzungsprotokoll wird **zu Beginn** der Lernphase angelegt (`**Status:** läuft`) und dann
+**laufend fortgeschrieben** — nicht erst am Ende geschrieben. Speichern **und pushen**
+(`sync.sh "<Fach>: Zwischenstand <Thema>"`):
+
+- nach **jeder abgeschlossenen (Teil-)Aufgabe** bzw. alle 2–3 Abruffragen — mit Ergebnis
+  (Versuche, Stufe der Hinweis-Treppe, Fehlerart, Verwechslung),
+- nach jedem **Abschnitt** eines Methoden-Skills (Priming-Landkarte, Feynman-Runde, Teil einer
+  Probeschulaufgabe, Lernplan-Block),
+- sobald die **Lernstandsanalyse** etwas Neues ergibt (sitzt / wackelt / sitzt nicht, neue Lücke)
+  — dann auch Fach-README und Wiederholungsplan sofort aktualisieren,
+- sobald ein **Lernplan-Block** erledigt ist (sofort abhaken, nicht erst am Ende),
+- **vor** jeder Bitte um `/clear` bzw. eine neue Sitzung und vor jeder Pause,
+- spätestens alle **10 Minuten**, auch wenn sonst nichts davon zutraf.
+
+Im Protokoll steht immer auch **„Weiter mit"**: die nächste Aufgabe / der nächste Schritt — so, dass
+eine neue Sitzung ohne jeden Kontext nahtlos anschließen kann. Am Ende der Sitzung
+`**Status:** abgeschlossen` setzen.
+
+Was **nie nur im Kontext** bleiben darf: gegebene Antworten und Bearbeitungen der Person, gestellte
+Aufgaben, Anzahl der Fehlversuche je Aufgabe, Ergebnisse der Lernstandsanalyse, Absprachen
+(„morgen machen wir Prozente"), neue Termine und Infos über die Person (→ `profil.md`/Fach-README).
+
 ### Unterlagen
 
 - Dateien (Bilder, PDFs), die die Person bereitstellt, nach
@@ -493,7 +530,16 @@ Datei `Klasse-NN/<Fach>/Sitzungen/JJJJ-MM-TT_thema.md` (bei mehreren Sitzungen a
 ```markdown
 # 2026-11-27 — Mathematik: Bruchrechnung
 
-**Methode:** Feynman · **Dauer:** ca. 30 min
+**Status:** läuft · **Methode:** Feynman · **Beginn:** 15:10 · **Dauer:** ca. 30 min
+
+## Weiter mit
+- Aufgabe 4 (Buch S. 55 Nr. 6) — Hinweis-Treppe: 1 Fehlversuch
+
+## Verlauf (laufend ergänzt)
+| Zeit | Aufgabe / Schritt | Ergebnis | Versuche / Hinweisstufe | Lernstand |
+|---|---|---|---|---|
+| 15:15 | Nr. 3a Kürzen | richtig | 1 | sitzt |
+| 15:20 | Nr. 4 Erweitern | richtig nach Hinweis 1 | 2 | wackelt |
 
 ## Was geübt wurde
 - …

@@ -1,7 +1,7 @@
 ---
 name: priming
 description: Use when a student starts a new school topic that has not been learned yet ("neues Thema", "Priming", "das haben wir noch nicht gemacht", "nächstes Kapitel") — before reading the material, the student activates prior knowledge, builds a rough map of the topic from headings and highlights, collects their own questions and makes predictions; then works through the school material with those questions. Usually called from the lernen skill.
-version: 2.1.0
+version: 2.2.0
 tags: [priming, neuer-stoff, vorwissen, lernlandkarte, fragen, schule]
 triggers:
   - "Priming"
@@ -18,6 +18,9 @@ language: de
 > gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
 > `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
 > `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
+> Zwischenstände **laufend** speichern und pushen (Protokoll mit `Status: läuft` und „Weiter mit",
+> nach jeder Aufgabe bzw. jedem Abschnitt) — Regeln: `lernen`, Schritt 8, *Zwischenstände*.
+> Fortschritt nie nur im Kontext behalten.
 
 **Idee:** Wer vor dem Lesen schon weiß, *was* ihn erwartet, und eigene Fragen im Kopf hat,
 lernt neuen Stoff schneller und merkt ihn sich besser. Das Gehirn hat dann „Haken",

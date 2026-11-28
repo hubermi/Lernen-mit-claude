@@ -1,7 +1,7 @@
 ---
 name: feynman
 description: Use when a student wants to check whether they really understand a school topic they have already covered in class ("Verständnis", "Feynman", "erklären üben", "ob ich es verstanden habe") — the student explains the topic in their own words as if teaching a younger child, the assistant asks naive follow-up questions, uncovers gaps, sends the student back to their own school material and has them re-explain until it is clear. Usually called from the lernen skill.
-version: 2.1.0
+version: 2.2.0
 tags: [feynman, verstaendnis, erklaeren, luecken, schule]
 triggers:
   - "Feynman"
@@ -18,6 +18,9 @@ language: de
 > gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
 > `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
 > `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
+> Zwischenstände **laufend** speichern und pushen (Protokoll mit `Status: läuft` und „Weiter mit",
+> nach jeder Aufgabe bzw. jedem Abschnitt) — Regeln: `lernen`, Schritt 8, *Zwischenstände*.
+> Fortschritt nie nur im Kontext behalten.
 
 **Idee:** Wer etwas so erklären kann, dass ein jüngeres Kind es versteht, hat es wirklich verstanden.
 Wo die Erklärung hakt, sitzt eine Lücke — und genau die wird geschlossen.

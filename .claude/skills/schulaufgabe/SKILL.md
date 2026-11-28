@@ -1,7 +1,7 @@
 ---
 name: schulaufgabe
 description: Use when a student is preparing for a Schulaufgabe, Klassenarbeit, Probe or test — creates a realistic practice exam (Probeschulaufgabe) modelled on the school's material and example tasks, has the student work through it under exam conditions, then scores it without a grade, guides the corrections with escalating hints (solution only after 3 failed attempts) and derives targeted follow-up practice. Usually called from the lernen skill.
-version: 1.3.0
+version: 1.4.0
 tags: [schulaufgabe, klassenarbeit, pruefung, probeschulaufgabe, uebung, korrektur]
 triggers:
   - "Schulaufgabe"
@@ -18,6 +18,9 @@ language: de
 > gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
 > `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
 > `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
+> Zwischenstände **laufend** speichern und pushen (Protokoll mit `Status: läuft` und „Weiter mit",
+> nach jeder Aufgabe bzw. jedem Abschnitt) — Regeln: `lernen`, Schritt 8, *Zwischenstände*.
+> Fortschritt nie nur im Kontext behalten.
 
 Ziel: Die echte Schulaufgabe soll sich anfühlen wie die **zweite**. Die Person bearbeitet eine
 realistische Probeschulaufgabe **selbst und vollständig** — erst danach wird korrigiert.
@@ -118,9 +121,9 @@ Ordner: `Klasse-NN/<Fach>/Probeschulaufgaben/JJJJ-MM-TT_thema/`
 |---|---|---|
 | `aufgaben.md` | Probeschulaufgabe zum Bearbeiten | sofort |
 | `loesung.md` | Erwartungshorizont: Ergebnisse, Bewertungskriterien, Punkteverteilung je Teilschritt — **kein ausformulierter Lösungsweg** | sofort, aber **nicht zeigen** |
-| `bearbeitung.md` (+ Fotos) | Antworten der Person | nach Abgabe |
+| `bearbeitung.md` (+ Fotos) | Antworten der Person | **laufend** — jede gelieferte Antwort bzw. jedes Foto sofort speichern und pushen, nicht erst nach Abgabe |
 | `korrektur.md` | Punkte, Fehleranalyse | nach Korrektur |
-| `verbesserung.md` | Verlauf der Verbesserung (Versuche, Hinweise) | während der Verbesserung |
+| `verbesserung.md` | Verlauf der Verbesserung (Versuche, Hinweise) | während der Verbesserung, nach **jedem** Versuch gespeichert |
 
 Der Erwartungshorizont wird zwar gespeichert, aber **nie gezeigt**. Eine komplette Musterlösung wird **nicht erstellt** — nach dem 3. Fehlversuch nur Ergebnis bzw. entscheidender Schritt einer Aufgabe (Schritt 5b).
 Speichern: `.claude/skills/lernen/scripts/sync.sh "<Fach>: Probeschulaufgabe <Thema> erstellt"`

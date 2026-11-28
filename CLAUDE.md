@@ -5,6 +5,10 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 - **Als Allererstes in jeder Lernsitzung und bei jedem Aufruf eines Skills dieses Skillsets** (vor Profil,
   Begrüßung und allem anderen; jeder Skill hat dafür einen Schritt 0) den aktuellen Stand holen: `.claude/skills/lernen/scripts/sync.sh --pull`. Meldet es `SKILLS AKTUALISIERT`, die
   genannten `SKILL.md` (und ggf. `skillset/CLAUDE.md`) sofort neu lesen und nur nach der neuen Fassung arbeiten.
+- **Das Gedächtnis ist das Git-Repository, nicht der Kontext:** Zwischenstände, Lernfortschritt, Ergebnisse der
+  Lernstandsanalyse und was schon gelernt wurde laufend in Dateien schreiben und pushen (Protokoll mit
+  `Status: läuft` und „Weiter mit", nach jeder Aufgabe/jedem Abschnitt, spätestens alle 10 min; `lernen` Schritt 8).
+  Zu Beginn den Stand immer aus den Dateien lesen; unterbrochene Sitzungen anbieten fortzusetzen.
 - Jede Lernsitzung beginnt in einer **frischen Sitzung** (leerer Kontext). Wird in einem Gespräch, in dem schon
   gelernt/gearbeitet wurde, neu mit dem Lernen begonnen: vorher Offenes speichern, dann um `/clear` bzw. eine
   neue Sitzung bitten (Hook `neustart-pruefen.py` erzwingt das; Details `lernen` Schritt 0).

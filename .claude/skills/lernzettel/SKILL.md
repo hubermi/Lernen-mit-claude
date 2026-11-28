@@ -1,7 +1,7 @@
 ---
 name: lernzettel
 description: Use when a student wants a printable study sheet / summary of the material for a topic or an upcoming exam ("Lernzettel", "Stoffübersicht", "Zusammenfassung als PDF", "Spickzettel zum Lernen", "zum Ausdrucken", "alles auf einen Blick") — builds a Lernzettel with a summarizing overview of the subject matter strictly from the complete school material in the learning folder, renders it as an A4 PDF that can be printed or forwarded, and stores HTML + PDF in the folder structure. Usually called from the lernen skill.
-version: 1.1.0
+version: 1.2.0
 tags: [lernzettel, stoffuebersicht, zusammenfassung, pdf, drucken, schule]
 triggers:
   - "Lernzettel"
@@ -18,6 +18,9 @@ language: de
 > gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
 > `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
 > `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
+> Zwischenstände **laufend** speichern und pushen (Protokoll mit `Status: läuft` und „Weiter mit",
+> nach jeder Aufgabe bzw. jedem Abschnitt) — Regeln: `lernen`, Schritt 8, *Zwischenstände*.
+> Fortschritt nie nur im Kontext behalten.
 
 **Ziel:** Aus den **vollständigen Unterlagen** der Schule einen übersichtlichen Lernzettel erstellen:
 erst die Stoffübersicht auf einen Blick, dann je Teilthema das Wichtigste. Ergebnis ist ein

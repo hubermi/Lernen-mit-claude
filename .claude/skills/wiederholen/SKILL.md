@@ -1,7 +1,7 @@
 ---
 name: wiederholen
 description: Use when a student wants to review material they have already learned, across all subjects ("wiederholen", "Stoff wiederholen", "Wiederholung", "was muss ich wiederholen", "alles nochmal abfragen", "Abfrage") — asks for the available time window first, then selects due topics from all subjects of the current class according to spaced repetition (expanding intervals, Leitner boxes) prioritised by the results of the ongoing learning-progress analysis (open gaps, shaky topics, confusions, upcoming exams), quizzes them with active recall in the style of the example tasks, updates the cross-subject review schedule and the subject READMEs, and commits and pushes. Usually called from the lernen skill.
-version: 1.1.0
+version: 1.2.0
 tags: [wiederholen, spaced-repetition, verteiltes-lernen, abfrage, faecheruebergreifend, schule]
 triggers:
   - "Wiederholen"
@@ -18,6 +18,9 @@ language: de
 > gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
 > `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
 > `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
+> Zwischenstände **laufend** speichern und pushen (Protokoll mit `Status: läuft` und „Weiter mit",
+> nach jeder Aufgabe bzw. jedem Abschnitt) — Regeln: `lernen`, Schritt 8, *Zwischenstände*.
+> Fortschritt nie nur im Kontext behalten.
 
 **Ziel:** In einem vorgegebenen Zeitfenster genau den Stoff abfragen, der **jetzt fällig** ist —
 fächerübergreifend, nach den Regeln des verteilten Lernens (Spaced Repetition) und vor allem
@@ -240,6 +243,11 @@ kurz abrufen, dann Rückmeldung:
 
 ## Schritt 6 — Abstände und Ablage aktualisieren
 
+**Laufend, nicht erst am Ende:** Protokoll zu Beginn mit `**Status:** läuft` anlegen; nach **jedem
+abgefragten Thema** dessen Zeile im Protokoll und im Wiederholungsplan (Stufe, Fällig, Hinweise)
+sofort aktualisieren und pushen (`sync.sh "Wiederholung: Zwischenstand"`). Bricht die Sitzung ab,
+sind die schon abgefragten Themen damit korrekt eingeplant, der Rest bleibt fällig.
+
 ### Neue Stufe je Thema
 
 | Bewertung in dieser Sitzung | Neue Stufe |
@@ -270,6 +278,8 @@ Datei `Klasse-NN/Wiederholung/Sitzungen/JJJJ-MM-TT_wiederholung.md` (bei mehrere
 
 ```markdown
 # 2026-11-28 — Wiederholung (20 min)
+
+**Status:** läuft · **Zeitfenster:** 20 min · **Beginn:** 16:00
 
 | Fach | Thema | Ergebnis | Stufe alt → neu | Nächste Wiederholung |
 |---|---|---|---|---|
