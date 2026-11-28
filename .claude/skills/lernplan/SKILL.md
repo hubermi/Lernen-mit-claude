@@ -1,7 +1,7 @@
 ---
 name: lernplan
-description: Use when a student wants a study schedule up to an exam ("Lernplan", "Lernplan erstellen", "Wann lerne ich was?", "Plan bis zur Schulaufgabe", "Zeitplan zum Lernen") — asks for the topics and practice tasks, how difficult each topic feels, the exam date and the available hours on each day until the exam, then builds a day-by-day study plan (spaced repetition, interleaved practice, hard topics first, mock exam before the exam, light review on the last day), stores it as Markdown with checkboxes plus an optional printable PDF and tracks progress in later sessions. Usually called from the lernen skill.
-version: 1.3.0
+description: Use when a student wants a study schedule up to an exam ("Lernplan", "Lernplan erstellen", "Wann lerne ich was?", "Plan bis zur Schulaufgabe", "Zeitplan zum Lernen") — asks for the topics and practice tasks, how difficult each topic feels, the exam date and the available hours on each day until the exam, then builds a day-by-day study plan (spaced repetition, interleaved practice, hard topics first, mock exam before the exam, light review on the last day), stores it as Markdown with checkboxes and always outputs it as a printable PDF and tracks progress in later sessions. Usually called from the lernen skill.
+version: 1.4.0
 tags: [lernplan, zeitplan, schulaufgabe, pruefung, planung, schule]
 triggers:
   - "Lernplan"
@@ -52,7 +52,7 @@ perfekter, der überfordert.
         ↓
 ⑥ Plan berechnen → zeigen → anpassen lassen
         ↓
-⑦ Speichern (Markdown + optional PDF) → commit + push
+⑦ Speichern (Markdown + IMMER PDF) → PDF ausgeben → commit + push
 ```
 
 Fragen **eine nach der anderen**, möglichst mit dem Frage-Werkzeug und Auswahloptionen.
@@ -258,11 +258,10 @@ Extra, wenn Zeit bleibt: Buch S. 56 Nr. 10–12
 
 Erledigte Blöcke werden später mit `✅` statt `☐` markiert, verschobene mit `↷` und neuem Datum.
 
-### PDF zum Ausdrucken (anbieten)
+### PDF (IMMER)
 
-> „Soll ich dir den Plan auch als PDF zum Ausdrucken machen (z. B. für den Schreibtisch)?"
-
-Bei Ja: Vorlage `.claude/skills/lernplan/vorlage.html` nach
+Jeder Lernplan wird **grundsätzlich immer auch als PDF** erzeugt und ausgegeben — nicht fragen.
+Vorlage `.claude/skills/lernplan/vorlage.html` nach
 `Klasse-NN/<Fach>/Lernplan/JJJJ-MM-TT_<pruefung-kurz>.html` kopieren, ausfüllen (Querformat,
 Kästchen zum Abhaken auf Papier) und mit dem Lernzettel-Skript umwandeln:
 
@@ -270,8 +269,17 @@ Kästchen zum Abhaken auf Papier) und mit dem Lernzettel-Skript umwandeln:
 .claude/skills/lernzettel/scripts/lernzettel-pdf.sh "Klasse-NN/<Fach>/Lernplan/JJJJ-MM-TT_pruefung.html"
 ```
 
-Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei). Bei `FEHLER`
-(kein Browser): HTML im Browser öffnen und mit Strg+P als PDF speichern lassen.
+Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei).
+
+**PDF ausgeben:** Das PDF der Person direkt bereitstellen — steht ein Werkzeug zum Senden von
+Dateien an die Person zur Verfügung (z. B. in der App), das PDF damit schicken; sonst den Pfad
+nennen und sagen, dass es nach dem Push auch im Repository liegt.
+
+**Bei `FEHLER`** (kein Konverter): Erlaubt die Umgebung Installationen, einmal WeasyPrint
+nachinstallieren (`pip install --user weasyprint`) und das Skript erneut ausführen. Klappt es
+trotzdem nicht: ehrlich sagen, dass das PDF noch fehlt (nie behaupten, es gäbe eines), die HTML-Datei
+ist fertig. Im Sitzungsprotokoll unter **„Weiter mit"** „PDF nachholen" vermerken — die nächste
+Sitzung erzeugt es als Erstes.
 
 ### Verlinken und pushen
 
@@ -298,8 +306,10 @@ Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei). B
 4. **Neu planen**, wenn mehr als ein Block im Rückstand ist, sich die verfügbare Zeit ändert oder
    ein Thema sich als schwerer/leichter herausstellt (Lernstandsanalyse in `lernen`; häufige
    Verwechslungen zweier Themen → mehr gemischte Blöcke mit genau diesen beiden): Schritt 5–6 nur für die **restlichen Tage**
-   wiederholen, bereits Erledigtes bleibt stehen. Die Datei wird aktualisiert (nicht neu angelegt),
-   das PDF ggf. neu erzeugt.
+   wiederholen, bereits Erledigtes bleibt stehen. Die Datei wird aktualisiert (nicht neu angelegt).
+6. **PDF immer aktuell halten:** Nach jeder Änderung am Plan (Neuplanung, Abhaken, Verschieben)
+   HTML aktualisieren und das PDF neu erzeugen — spätestens am Ende der Sitzung — und das neue PDF
+   ausgeben.
 5. Nach der Prüfung bleibt der Plan unverändert als Archiv liegen.
 
 ---
@@ -315,3 +325,4 @@ Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei). B
 - Der Tag vor der Prüfung ist immer nur Wiederholung; am Prüfungstag selbst wird nichts eingeplant.
 - Probeschulaufgabe immer 45 Minuten (Regel des Skillsets), Korrektur ohne Note.
 - Bestehende Lernpläne ergänzen/aktualisieren, nicht überschreiben oder löschen.
+- Jeder Lernplan wird immer als PDF erzeugt und ausgegeben; das PDF wird bei jeder Änderung neu erzeugt.

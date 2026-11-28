@@ -1,7 +1,7 @@
 ---
 name: lernzettel
 description: Use when a student wants a printable study sheet / summary of the material for a topic or an upcoming exam ("Lernzettel", "Stoffübersicht", "Zusammenfassung als PDF", "Spickzettel zum Lernen", "zum Ausdrucken", "alles auf einen Blick") — builds a Lernzettel with a summarizing overview of the subject matter strictly from the complete school material in the learning folder, renders it as an A4 PDF that can be printed or forwarded, and stores HTML + PDF in the folder structure. Usually called from the lernen skill.
-version: 1.2.0
+version: 1.3.0
 tags: [lernzettel, stoffuebersicht, zusammenfassung, pdf, drucken, schule]
 triggers:
   - "Lernzettel"
@@ -138,9 +138,17 @@ Headless-Modus und meldet `OK: … (N Seite(n))` oder `FEHLER: …`.
 - Wenn möglich das Ergebnis ansehen (z. B. erste Seite als Bild rendern mit
   `pdftoppm -r 60 -png -f 1 -l 1 <pdf> /tmp/vorschau`) und auf abgeschnittene Tabellen oder leere
   Bereiche prüfen.
-- **Bei `FEHLER`** (kein Browser vorhanden): Die HTML-Datei ist trotzdem fertig. Der Person sagen,
-  dass sie sie im Browser öffnen und mit **Strg+P → „Als PDF speichern"** selbst ein PDF machen kann
-  (Hintergrundgrafiken aktivieren).
+- Ein Lernzettel wird **grundsätzlich immer als PDF** ausgegeben — die HTML-Datei ist nur die Vorstufe.
+
+**PDF ausgeben:** Das PDF der Person direkt bereitstellen — steht ein Werkzeug zum Senden von
+Dateien an die Person zur Verfügung (z. B. in der App), das PDF damit schicken; sonst den Pfad
+nennen und sagen, dass es nach dem Push auch im Repository liegt.
+
+**Bei `FEHLER`** (kein Konverter): Erlaubt die Umgebung Installationen, einmal WeasyPrint
+nachinstallieren (`pip install --user weasyprint`) und das Skript erneut ausführen. Klappt es
+trotzdem nicht: ehrlich sagen, dass das PDF noch fehlt (nie behaupten, es gäbe eines), die HTML-Datei
+ist fertig. Im Sitzungsprotokoll unter **„Weiter mit"** „PDF nachholen" vermerken — die nächste
+Sitzung erzeugt es als Erstes.
 
 ---
 
@@ -151,7 +159,8 @@ Kurz und konkret:
 > „Dein Lernzettel ist fertig: `Klasse-07/Mathematik/Lernzettel/2026-11-27_bruchrechnung.pdf`
 > (1 Seite). Du kannst ihn ausdrucken oder weiterschicken."
 
-- Anbieten, das PDF zu **öffnen** (Linux `xdg-open`, macOS `open`, Windows `start ""`).
+- Das PDF **ausgeben** (siehe Schritt 4, *PDF ausgeben*); am Rechner zusätzlich anbieten, es zu
+  **öffnen** (Linux `xdg-open`, macOS `open`, Windows `start ""`).
 - **Weiterleiten:** Das PDF liegt im Git-Repository und ist nach dem Push auch dort abrufbar.
   Selbst per E-Mail oder Messenger verschicken nur, wenn die Person ausdrücklich darum bittet und ein
   entsprechendes Werkzeug verfügbar ist — sonst den Pfad nennen.

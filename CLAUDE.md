@@ -21,8 +21,8 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   an den Beispielaufgaben.
 - Lernmodi: Neuer Stoff → **priming**, Verständnis → **feynman**,
   Schulaufgaben-Vorbereitung → **schulaufgabe** (Probeschulaufgabe bearbeiten lassen, dann korrigieren),
-  Lernzettel/Stoffübersicht als PDF → **lernzettel** (nur aus den vollständigen Unterlagen),
-  Lernplan bis zur Prüfung → **lernplan** (Themen, Aufgaben, Schwierigkeit, Termin, Zeit je Tag abfragen;
+  Lernzettel/Stoffübersicht → **lernzettel** (immer als PDF) (nur aus den vollständigen Unterlagen),
+  Lernplan bis zur Prüfung → **lernplan** (immer auch als PDF, bei jeder Änderung neu) (Themen, Aufgaben, Schwierigkeit, Termin, Zeit je Tag abfragen;
   laufenden Plan zu Sitzungsbeginn berücksichtigen und abhaken),
   Üben → Aufgaben nach Beispielaufgaben,
   Stoff wiederholen (fächerübergreifend, bei der Fachfrage immer mit anbieten) → **wiederholen**

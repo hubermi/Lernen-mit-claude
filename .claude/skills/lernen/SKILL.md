@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 2.0.0
+version: 2.1.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -217,7 +217,7 @@ Skill **wiederholen** aufrufen (er fragt zuerst das Zeitfenster ab).
 │   │   ├── Probeschulaufgaben/   ← erstellte Probeschulaufgaben inkl. Bearbeitung und Korrektur
 │   │   ├── Zusammenfassungen/    ← erarbeitete Merkblätter, je Thema eine Datei
 │   │   ├── Lernzettel/           ← Stoffübersichten als HTML + PDF zum Drucken/Weiterleiten
-│   │   ├── Lernplan/             ← Lernpläne bis zur Prüfung (Markdown zum Abhaken, optional PDF)
+│   │   ├── Lernplan/             ← Lernpläne bis zur Prüfung (Markdown zum Abhaken + immer PDF)
 │   │   └── Sitzungen/            ← Lernprotokolle, je Sitzung eine Datei
 │   └── Englisch/
 │       └── …
@@ -615,4 +615,6 @@ und `Sitzungen/` (Lernprotokolle). Fächerübergreifend pro Klasse: `Wiederholun
 - Nur notwendige persönliche Daten speichern (Vorname freiwillig; keine Adressen, Telefonnummern,
   Noten anderer Kinder, Namen von Mitschülern).
 - Bestehende Dateien ergänzen, nicht überschreiben. Alte Klassenordner nie verändern oder löschen.
+- Lernpläne und Lernzettel werden **grundsätzlich immer als PDF** erzeugt und ausgegeben (Lernplan-PDF
+  nach jeder Änderung neu); fehlt ein Konverter, das PDF als „Weiter mit" vormerken, nie ein PDF behaupten.
 - Ordner- und Dateinamen strikt nach den Benennungsregeln, damit Menschen sich zurechtfinden.
