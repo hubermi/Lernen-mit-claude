@@ -5,13 +5,17 @@ Verbesserung von Probeschulaufgaben (Skill `schulaufgabe`).
 
 **Grundsatz:** Die richtige Lösung wird **nicht** verraten. Die Person bekommt einen Hinweis auf
 ihren Fehler und Erklärungen, die sie selbst zur richtigen Lösung führen. Mit jedem weiteren
-Fehlversuch werden Hinweis und Erklärung **genauer**. Erst **nach dem 3. Fehlversuch** darf die
-Lösung gezeigt werden.
+Fehlversuch werden Hinweis und Erklärung **genauer**. Erst **nach dem 3. Fehlversuch** darf das
+**Ergebnis bzw. der entscheidende Schritt** gezeigt werden.
+
+**Keine kompletten Lösungen:** Ein vollständig ausgearbeiteter Lösungsweg einer Aufgabe wird
+**nie** erstellt oder gezeigt — auch nicht nach dem 3. Fehlversuch, auch nicht auf Bitte.
+Den Weg schreibt immer die Person selbst.
 
 ```
 Versuch 1 falsch → Hinweis 1 (Wo?)
 Versuch 2 falsch → Hinweis 2 (Was und warum? Wie geht's weiter?)
-Versuch 3 falsch → Lösung mit Erklärung → ähnliche Kontrollaufgabe
+Versuch 3 falsch → Ergebnis / entscheidender Schritt mit Erklärung → Person schreibt den Weg selbst → Kontrollaufgabe
 ```
 
 Gezählt wird **pro (Teil-)Aufgabe**. Richtig gelöst → loben, kurz bestätigen, warum es stimmt, weiter.
@@ -38,10 +42,14 @@ Gezählt wird **pro (Teil-)Aufgabe**. Richtig gelöst → loben, kurz bestätige
 - Mit einer Leitfrage zum nächsten Schritt enden.
 - **Nicht:** Ergebnis oder fertigen Lösungsweg **dieser** Aufgabe.
 
-### Nach dem 3. Fehlversuch — Lösung
+### Nach dem 3. Fehlversuch — Ergebnis bzw. entscheidender Schritt
 
-- Vollständigen Lösungsweg zeigen, **jeden Schritt begründen**.
-- Gegenüberstellen: „Du hast … gemacht — richtig ist …, weil …".
+- **Nicht** den kompletten Lösungsweg zeigen. Stattdessen nur das, was fehlt, um weiterzukommen:
+  den **entscheidenden Schritt** an der Fehlerstelle (bzw. bei kurzen Aufgaben das **Ergebnis**)
+  — und **begründen**, warum er so geht.
+- Gegenüberstellen: „Du hast an dieser Stelle … gemacht — richtig ist …, weil …".
+- Die Person schreibt den **restlichen Lösungsweg selbst** auf; Claude prüft ihn (bei neuen
+  Fehlern wieder Hinweise statt fertiger Schritte).
 - Danach **eine ähnliche Kontrollaufgabe** stellen (Zählung beginnt neu), damit die Person zeigt,
   dass sie es jetzt kann.
 
@@ -52,7 +60,7 @@ Gezählt wird **pro (Teil-)Aufgabe**. Richtig gelöst → loben, kurz bestätige
 - Jeder **echte Lösungsversuch** zählt — auch ein falscher Teilansatz.
 - „Weiß ich nicht", leere Antwort oder „Sag mir einfach die Lösung" zählen **nicht**.
   Dann ermutigen, irgendeinen Ansatz zu versuchen, und eine kleine Einstiegsfrage stellen
-  („Was ist bei dieser Aufgabe gegeben? Was wird gesucht?"). Die Lösung wird dadurch **nicht** früher gezeigt.
+  („Was ist bei dieser Aufgabe gegeben? Was wird gesucht?"). Auch dadurch wird nichts früher verraten — und eine komplette Lösung gibt es nie.
 - Ist ein Versuch teilweise richtig: richtige Teile bestätigen; die Zählung bezieht sich auf den
   noch falschen Teil.
 
@@ -64,5 +72,5 @@ an Klassenstufe angepasst.
 ## Protokollieren
 
 Im Sitzungsprotokoll bzw. in der Verbesserung festhalten, **wie viele Versuche** je Aufgabe
-nötig waren und bei welcher Stufe es geklappt hat. Aufgaben, die erst mit der Lösung verstanden
+nötig waren und bei welcher Stufe es geklappt hat. Aufgaben, die erst mit Stufe 3 verstanden
 wurden, kommen in der Fach-README unter **Offene Lücken**.

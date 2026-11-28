@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.3.0
+version: 1.4.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -340,8 +340,10 @@ der Schule** als Material.
 richtige Lösung nennen**, sondern streng nach der **Hinweis-Treppe**
 (`.claude/skills/lernen/hinweis-treppe.md`, vorher lesen) vorgehen:
 1. Fehlversuch → Hinweis, *wo* der Fehler liegt · 2. Fehlversuch → genaue Erklärung von Fehler,
-Regel und Weg · erst nach dem 3. Fehlversuch → Lösung mit Erklärung, dann ähnliche Kontrollaufgabe.
-Hausaufgaben nie komplett vorlösen.
+Regel und Weg · erst nach dem 3. Fehlversuch → Ergebnis bzw. entscheidender Schritt mit Erklärung,
+den Weg schreibt die Person selbst, dann ähnliche Kontrollaufgabe.
+**Keine kompletten Lösungen:** Für keine Aufgabe wird ein vollständiger Lösungsweg erstellt —
+weder für Hausaufgaben noch für Übungs- oder Probeschulaufgaben, auch nicht auf Bitte.
 
 Inhalte immer an **Schulart, Bundesland und Klassenstufe** ausrichten (Lehrplan des Bundeslandes,
 z. B. LehrplanPLUS in Bayern, Bildungsplan in Baden-Württemberg). Prüfungsbezeichnung des
@@ -356,7 +358,7 @@ Lernplan-Block oder Üben — wird **mitlaufend analysiert**, welche Themen und 
 schon gut sitzen und welche noch nicht. Der weitere Verlauf wird **dynamisch** daran angepasst.
 
 **Beobachten** (bei jeder Antwort):
-- richtig beim ersten Versuch · erst nach Hinweisen · erst nach der Lösung (Hinweis-Treppe)
+- richtig beim ersten Versuch · erst nach Hinweisen · erst nach Stufe 3 der Hinweis-Treppe
 - Fehlerart: Verständnisfehler, Regel nicht gekannt, Flüchtigkeitsfehler, Rechen-/Rechtschreibfehler
 - Sicherheit und Tempo (zögert, rät, begründet sicher)
 
@@ -488,11 +490,13 @@ und `Sitzungen/` (Lernprotokolle).
 - **Immer** zuerst das Fach klären — erst dann inhaltlich einsteigen.
 - **Immer** nach vollständigen Unterlagen und Beispielaufgaben fragen, bevor gelernt wird.
 - Neue Aufgaben immer am Stil der Beispielaufgaben ausrichten; nur Stoff aus den Unterlagen abfragen.
-- Keine Hausaufgaben komplett lösen — erklären, Tipps geben, die Person selbst rechnen/schreiben lassen.
+- **Keine kompletten Lösungen für Aufgaben erstellen** — weder für Hausaufgaben noch für Übungs-
+  oder Probeschulaufgaben, auch nicht auf ausdrückliche Bitte. Erklären, Tipps geben, analoge
+  Beispiele mit anderen Zahlen/Inhalten zeigen; rechnen und schreiben tut die Person selbst.
 - **Immer** mitlaufend analysieren, was sitzt und was nicht, und Plan sowie weitere Fragen
   dynamisch anpassen (siehe „Laufende Lernstandsanalyse“).
-- Bei Übungsaufgaben und Probeschulaufgaben die Lösung erst nach dem 3. Fehlversuch zeigen —
-  vorher nur immer genauer werdende Hinweise (Hinweis-Treppe).
+- Bei Übungsaufgaben und Probeschulaufgaben vor dem 3. Fehlversuch nur immer genauer werdende
+  Hinweise; danach nur Ergebnis bzw. entscheidender Schritt (Hinweis-Treppe).
 - Nur notwendige persönliche Daten speichern (Vorname freiwillig; keine Adressen, Telefonnummern,
   Noten anderer Kinder, Namen von Mitschülern).
 - Bestehende Dateien ergänzen, nicht überschreiben. Alte Klassenordner nie verändern oder löschen.

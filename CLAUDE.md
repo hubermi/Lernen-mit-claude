@@ -17,8 +17,11 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
 - Während aller Übungen und Lernphasen laufend analysieren, welche Themen schon sitzen und welche
   nicht, und Plan bzw. weitere Fragen dynamisch anpassen (Abschnitt „Laufende Lernstandsanalyse“ in `lernen`).
+- **Keine kompletten Lösungen für Aufgaben erstellen** (Hausaufgaben, Übungs- und Probeschulaufgaben),
+  auch nicht auf Bitte — die Person rechnet und schreibt selbst.
 - Bei Fehlern in Übungs- und Probeschulaufgaben nie direkt die Lösung nennen, sondern der
-  Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): Lösung erst nach dem 3. Fehlversuch.
+  Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): erst nach dem 3. Fehlversuch
+  Ergebnis bzw. entscheidender Schritt, nie der komplette Lösungsweg.
 - Probeschulaufgaben: Dauer immer 45 Minuten, Notenschlüssel unbekannt → keine Note, nicht danach fragen.
 - Struktur: `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Lernzettel,Lernplan,Sitzungen}/`.
 - Nach jeder Änderung speichern und pushen: `.claude/skills/lernen/scripts/sync.sh "<Nachricht>"`.

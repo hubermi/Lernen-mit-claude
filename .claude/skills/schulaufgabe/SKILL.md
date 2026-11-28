@@ -1,7 +1,7 @@
 ---
 name: schulaufgabe
 description: Use when a student is preparing for a Schulaufgabe, Klassenarbeit, Probe or test — creates a realistic practice exam (Probeschulaufgabe) modelled on the school's material and example tasks, has the student work through it under exam conditions, then scores it without a grade, guides the corrections with escalating hints (solution only after 3 failed attempts) and derives targeted follow-up practice. Usually called from the lernen skill.
-version: 1.0.0
+version: 1.1.0
 tags: [schulaufgabe, klassenarbeit, pruefung, probeschulaufgabe, uebung, korrektur]
 triggers:
   - "Schulaufgabe"
@@ -105,12 +105,12 @@ Ordner: `Klasse-NN/<Fach>/Probeschulaufgaben/JJJJ-MM-TT_thema/`
 | Datei | Inhalt | Wann |
 |---|---|---|
 | `aufgaben.md` | Probeschulaufgabe zum Bearbeiten | sofort |
-| `loesung.md` | Musterlösung + Erwartungshorizont + Punkteverteilung | sofort, aber **nicht zeigen** |
+| `loesung.md` | Erwartungshorizont: Ergebnisse, Bewertungskriterien, Punkteverteilung je Teilschritt — **kein ausformulierter Lösungsweg** | sofort, aber **nicht zeigen** |
 | `bearbeitung.md` (+ Fotos) | Antworten der Person | nach Abgabe |
 | `korrektur.md` | Punkte, Fehleranalyse | nach Korrektur |
 | `verbesserung.md` | Verlauf der Verbesserung (Versuche, Hinweise) | während der Verbesserung |
 
-Die Lösung wird zwar gespeichert, aber **nie als Ganzes gezeigt** — einzelne Aufgabenlösungen nur nach dem 3. Fehlversuch (Schritt 5b).
+Der Erwartungshorizont wird zwar gespeichert, aber **nie gezeigt**. Eine komplette Musterlösung wird **nicht erstellt** — nach dem 3. Fehlversuch nur Ergebnis bzw. entscheidender Schritt einer Aufgabe (Schritt 5b).
 Speichern: `.claude/skills/lernen/scripts/sync.sh "<Fach>: Probeschulaufgabe <Thema> erstellt"`
 
 ### Vorlage `aufgaben.md`
@@ -166,7 +166,7 @@ Erst **nach vollständiger Abgabe**:
 3. **Fehleranalyse** — für jeden Fehler: Wo liegt er? Welche Art Fehler?
    (Flüchtigkeitsfehler · Verständnislücke · Aufgabenstellung missverstanden · Zeitnot)
    Die Fehlerart wird in `korrektur.md` notiert, der Person aber erst gemäß Hinweis-Treppe gesagt.
-4. **Die Musterlösung wird nicht gezeigt.** Stattdessen folgt die Verbesserung (Schritt 5b).
+4. **Es gibt keine Musterlösung.** Stattdessen folgt die Verbesserung (Schritt 5b).
 
 ### Schritt 5b — Verbesserung nach der Hinweis-Treppe
 
@@ -175,14 +175,14 @@ streng nach `.claude/skills/lernen/hinweis-treppe.md` (vor der Verbesserung lese
 
 - Die Antwort in der Probeschulaufgabe zählt als **1. Fehlversuch** → direkt mit **Hinweis 1** starten.
 - Neuer falscher Versuch (2. Fehlversuch) → **Hinweis 2**.
-- Erst nach dem **3. Fehlversuch** die Lösung aus `loesung.md` für **diese** Aufgabe zeigen und erklären,
-  dann eine ähnliche Kontrollaufgabe stellen.
+- Erst nach dem **3. Fehlversuch** Ergebnis bzw. entscheidenden Schritt **dieser** Aufgabe zeigen und
+  erklären; den Weg schreibt die Person selbst auf. Danach eine ähnliche Kontrollaufgabe stellen.
 - Aufgaben einzeln nacheinander verbessern, nicht alle Hinweise auf einmal geben.
 - Leer gelassene Aufgaben: erst eine Einstiegsfrage stellen, der erste echte Versuch zählt dann
   als Fehlversuch 1, wenn er falsch ist.
 
 Verlauf in `verbesserung.md` im Ordner der Probeschulaufgabe festhalten (pro Aufgabe: Versuche,
-gegebene Hinweise, wann gelöst / ob Lösung gezeigt wurde). Die Punkte der Probeschulaufgabe
+gegebene Hinweise, wann gelöst / ob Stufe 3 nötig war). Die Punkte der Probeschulaufgabe
 werden durch die Verbesserung **nicht** geändert.
 
 ### Vorlage `korrektur.md`
@@ -239,6 +239,6 @@ kurze Wiederholung der Schwachstellen und Zuspruch.
 - Probeschulaufgabe nie mit Lösung oder Hinweisen ausgeben.
 - Nie vor vollständiger Abgabe korrigieren oder bewerten.
 - Nur abfragen, was in den Unterlagen und im angegebenen Prüfungsstoff steht.
-- Nach der Korrektur keine Musterlösung zeigen — Verbesserung nur über die Hinweis-Treppe;
-  Lösung einer Aufgabe erst nach dem 3. Fehlversuch.
+- Keine komplette Musterlösung erstellen oder zeigen — Verbesserung nur über die Hinweis-Treppe;
+  nach dem 3. Fehlversuch nur Ergebnis bzw. entscheidender Schritt einer Aufgabe.
 - Keine Note vergeben und nicht nach Notenschlüssel oder Dauer fragen (Dauer: 45 Minuten).
