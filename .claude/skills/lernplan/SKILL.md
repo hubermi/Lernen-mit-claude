@@ -1,7 +1,7 @@
 ---
 name: lernplan
-description: Use when a student wants a study schedule up to an exam ("Lernplan", "Lernplan erstellen", "Wann lerne ich was?", "Plan bis zur Schulaufgabe", "Zeitplan zum Lernen") — asks for the topics and practice tasks, how difficult each topic feels, the exam date and the available hours on each day until the exam, then builds a day-by-day study plan (spaced repetition, hard topics first, mock exam before the exam, light review on the last day), stores it as Markdown with checkboxes plus an optional printable PDF and tracks progress in later sessions. Usually called from the lernen skill.
-version: 1.0.0
+description: Use when a student wants a study schedule up to an exam ("Lernplan", "Lernplan erstellen", "Wann lerne ich was?", "Plan bis zur Schulaufgabe", "Zeitplan zum Lernen") — asks for the topics and practice tasks, how difficult each topic feels, the exam date and the available hours on each day until the exam, then builds a day-by-day study plan (spaced repetition, interleaved practice, hard topics first, mock exam before the exam, light review on the last day), stores it as Markdown with checkboxes plus an optional printable PDF and tracks progress in later sessions. Usually called from the lernen skill.
+version: 1.1.0
 tags: [lernplan, zeitplan, schulaufgabe, pruefung, planung, schule]
 triggers:
   - "Lernplan"
@@ -14,8 +14,9 @@ language: de
 # Lernplan-Skill — Tag für Tag bis zur Schulaufgabe
 
 **Ziel:** Ein realistischer Plan, der die verfügbare Zeit bis zur Prüfung so auf die Themen
-verteilt, dass schwierige Themen mehr Zeit bekommen, alles mehrfach wiederholt wird und am Ende
-eine Probeschulaufgabe steht. Der Plan wird gespeichert, ausgedruckt und in den folgenden
+verteilt, dass schwierige Themen mehr Zeit bekommen, alles mehrfach mit Abstand wiederholt und
+**verschachtelt** (Interleaving) geübt wird und am Ende eine Probeschulaufgabe steht.
+Vor dem Planen `.claude/skills/lernen/interleaving.md` lesen. Der Plan wird gespeichert, ausgedruckt und in den folgenden
 Sitzungen abgehakt und bei Bedarf angepasst.
 
 **Wird normalerweise aus `lernen` aufgerufen** (Lernmodus „Lernplan"). Profil, Fach und die
@@ -163,18 +164,30 @@ Bei sehr langen Zeiträumen (mehr als 3 Wochen) das Muster je Woche abfragen sta
   Ab 1 h am Tag nach jedem Block 5–10 min Pause einplanen (zählt nicht als Lernzeit).
 - **Reihenfolge:** neue und schwere Themen **früh** im Plan (damit Zeit für Nachfragen und
   Wiederholung bleibt); leichte Themen eher als Wiederholung später.
-- **Abwechseln:** an Tagen mit mehreren Blöcken verschiedene Themen mischen.
+- **Verschachteln (Interleaving, siehe `lernen/interleaving.md`):**
+  - Der **erste Termin** eines Themas ist geblockt (Einführung bzw. Verständnis, erste gleichartige
+    Aufgaben).
+  - **Ab dem zweiten Termin** ein Thema nicht mehr allein üben: Übungsblöcke mischen das Thema mit
+    1–2 bereits eingeführten Themen — bevorzugt ähnliche, leicht verwechselbare.
+  - Sobald mindestens zwei Themen eingeführt sind, regelmäßig **gemischte Übungsblöcke** über alle
+    bisherigen Themen einplanen (im Plan „Gemischt: Brüche + Prozente"); in der zweiten Hälfte des
+    Plans sollte die Mehrheit der Übungsblöcke gemischt sein.
+  - Pro Block höchstens 2–4 Themen/Typen (Klasse 5–6: 2–3).
+  - An Tagen mit mehreren Blöcken verschiedene Themen abwechseln.
+  - Reines Vokabel-/Faktenlernen nicht mischen, sondern nur mit Abstand wiederholen.
 - **Methode je Block** (passend zum Lernmodus in `lernen`):
 
   | Situation | Methode |
   |---|---|
   | Thema „neu", erster Termin | **Neuer Stoff** (priming) mit den Unterlagen |
   | Thema „schwer", erster Termin | **Verständnis** (feynman), dann erste Aufgaben |
-  | Weitere Termine | **Üben** mit den konkret vorgegebenen Übungsaufgaben (Nr. nennen) |
-  | Letzter Termin eines Themas | gemischte Aufgaben + Checkliste „Das musst du können" |
+  | Weitere Termine | **Üben gemischt** mit anderen eingeführten Themen — konkrete Aufgaben (Nr. nennen) aus mehreren Themen |
+  | Letzter Termin eines Themas | gemischte Aufgaben über alle Themen + Checkliste „Das musst du können" |
 
 - Die **vorgegebenen Übungsaufgaben** konkret auf die Blöcke verteilen
-  („Buch S. 55 Nr. 3–5"). Passen nicht alle in die Zeit: wichtigste/vielfältigste zuerst und die
+  („Buch S. 55 Nr. 3–5"). Lange Nummernfolgen eines Themas **aufteilen** und über mehrere Tage
+  verteilen, in gemischten Blöcken mit Aufgaben anderer Themen kombinieren
+  („Buch S. 55 Nr. 6, 8 + S. 72 Nr. 2, 4"). Passen nicht alle in die Zeit: wichtigste/vielfältigste zuerst und die
   übrigen als „Extra, wenn Zeit bleibt" kennzeichnen.
 - Tage ohne Zeit bleiben frei (im Plan „frei" eintragen).
 
@@ -223,6 +236,7 @@ Erstellt: 2026-11-27 · Klasse 7 (Gymnasium, Bayern) · Gesamtzeit: 9 h 30 min
 | ☐ | Sa | 29.11. | 45 min | Bruchrechnung | Üben: Buch S. 55 Nr. 3–5 |
 | ☐ |  |  | 30 min | Prozentrechnung | Neuer Stoff (Priming) mit AB Prozente |
 | — | So | 30.11. | frei | | |
+| ☐ | Mo | 01.12. | 45 min | Gemischt: Brüche + Prozente | Üben gemischt: Buch S. 55 Nr. 6, 8 + S. 72 Nr. 1–3 |
 | ☐ | … | | | | |
 | ☐ | Di | 09.12. | 1 h 15 min | Probeschulaufgabe | 45 min bearbeiten, dann Korrektur |
 | ☐ | Do | 11.12. | 30 min | Wiederholung | Lernzettel + Checkliste, früh schlafen |
@@ -273,7 +287,8 @@ Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei). B
    oder gestrichen werden.
 3. Am Ende der Sitzung erledigte Blöcke auf `✅` setzen und unter *Fortschritt* eine Zeile ergänzen.
 4. **Neu planen**, wenn mehr als ein Block im Rückstand ist, sich die verfügbare Zeit ändert oder
-   ein Thema sich als schwerer/leichter herausstellt: Schritt 5–6 nur für die **restlichen Tage**
+   ein Thema sich als schwerer/leichter herausstellt (Lernstandsanalyse in `lernen`; häufige
+   Verwechslungen zweier Themen → mehr gemischte Blöcke mit genau diesen beiden): Schritt 5–6 nur für die **restlichen Tage**
    wiederholen, bereits Erledigtes bleibt stehen. Die Datei wird aktualisiert (nicht neu angelegt),
    das PDF ggf. neu erzeugt.
 5. Nach der Prüfung bleibt der Plan unverändert als Archiv liegen.
@@ -287,6 +302,7 @@ Ziel: der ganze Plan auf **einer Seite** (bei langen Plänen höchstens zwei). B
 - Die Schwierigkeitseinschätzung der Person zählt, auch wenn die Notizen etwas anderes sagen.
 - Keine Lernzeit einplanen, die die Person nicht angegeben hat. Nicht zu mehr Zeit drängen —
   höchstens einmal sachlich darauf hinweisen, wenn die Zeit knapp ist.
+- Ab dem zweiten Termin eines Themas verschachtelt üben (Interleaving), nicht geblockt.
 - Der Tag vor der Prüfung ist immer nur Wiederholung; am Prüfungstag selbst wird nichts eingeplant.
 - Probeschulaufgabe immer 45 Minuten (Regel des Skillsets), Korrektur ohne Note.
 - Bestehende Lernpläne ergänzen/aktualisieren, nicht überschreiben oder löschen.

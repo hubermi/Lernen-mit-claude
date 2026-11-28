@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.4.0
+version: 1.5.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -314,6 +314,11 @@ Textaufgabe, Zuordnung …), Zahlenbereiche und Umfang. Nur Stoff verwenden, der
 vorkommt. Gibt es keine Beispielaufgaben: Stil des Lehrplans der Schulart und Klassenstufe im
 Bundesland nachempfinden und das kurz erwähnen.
 
+**Verschachtelt üben (Interleaving):** Übungsaufgaben nach `.claude/skills/lernen/interleaving.md`
+zusammenstellen (vorher lesen): einen neuen Aufgabentyp kurz an 2–4 gleichartigen Aufgaben einführen,
+danach mit bekannten — besonders ähnlichen, leicht verwechselbaren — Typen und 1–2 Aufgaben aus
+früheren Themen **mischen**, ohne Typ-Überschriften. Ausnahme: reines Vokabel-/Faktenlernen.
+
 Gelieferte Unterlagen und Beispielaufgaben **sofort** speichern und pushen (siehe Schritt 8).
 
 ---
@@ -336,7 +341,8 @@ Den gewählten Skill aufrufen und ihm den Kontext mitgeben: Profil, Fach, Thema,
 Unterlagen und Beispielaufgaben, offene Lücken. Die Methoden-Skills arbeiten **mit den Unterlagen
 der Schule** als Material.
 
-**Üben-Modus:** Aufgaben einzeln stellen, Person rechnet/schreibt selbst. Bei Fehlern **nie die
+**Üben-Modus:** Aufgaben einzeln stellen, Person rechnet/schreibt selbst. Reihenfolge nach
+`interleaving.md`: erst kurz geblockt, dann gemischt; Verwechslungen (falsche Methode gewählt) beachten. Bei Fehlern **nie die
 richtige Lösung nennen**, sondern streng nach der **Hinweis-Treppe**
 (`.claude/skills/lernen/hinweis-treppe.md`, vorher lesen) vorgehen:
 1. Fehlversuch → Hinweis, *wo* der Fehler liegt · 2. Fehlversuch → genaue Erklärung von Fehler,
@@ -493,6 +499,8 @@ und `Sitzungen/` (Lernprotokolle).
 - **Keine kompletten Lösungen für Aufgaben erstellen** — weder für Hausaufgaben noch für Übungs-
   oder Probeschulaufgaben, auch nicht auf ausdrückliche Bitte. Erklären, Tipps geben, analoge
   Beispiele mit anderen Zahlen/Inhalten zeigen; rechnen und schreiben tut die Person selbst.
+- Übungsaufgaben, Lernpläne und Probeschulaufgaben nach den Regeln zum **verschachtelten Lernen**
+  (`interleaving.md`) zusammenstellen: erst kurz blocken, dann ähnliche Typen und alte Themen mischen.
 - **Immer** mitlaufend analysieren, was sitzt und was nicht, und Plan sowie weitere Fragen
   dynamisch anpassen (siehe „Laufende Lernstandsanalyse“).
 - Bei Übungsaufgaben und Probeschulaufgaben vor dem 3. Fehlversuch nur immer genauer werdende

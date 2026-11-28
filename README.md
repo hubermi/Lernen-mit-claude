@@ -12,9 +12,10 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | **`priming`** | Neuer Stoff: Vorwissen aktivieren, Landkarte des Themas aus den Unterlagen bauen, eigene Fragen und Vermutungen sammeln, dann die Unterlagen damit durcharbeiten |
 | **`feynman`** | Verständnis: Thema in eigenen Worten erklären wie für ein jüngeres Kind, Nachfragen, Lücken mit den eigenen Unterlagen schließen, Merkblatt in eigenen Worten |
 | **`lernzettel`** | Lernzettel mit zusammenfassender Stoffübersicht aus den vollständigen Unterlagen erstellen — als A4-PDF zum Ausdrucken oder Weiterleiten (kompakt 1 Seite oder ausführlich bis 4 Seiten) |
-| **`lernplan`** | Lernplan bis zur Schulaufgabe: Themen und Übungsaufgaben vorgeben, Schwierigkeit je Thema, Termin und verfügbare Zeit je Tag abfragen → Tagesplan mit Wiederholungen, Probeschulaufgabe und Wiederholungstag; wird in späteren Sitzungen abgehakt und angepasst, optional als PDF |
+| **`lernplan`** | Lernplan bis zur Schulaufgabe: Themen und Übungsaufgaben vorgeben, Schwierigkeit je Thema, Termin und verfügbare Zeit je Tag abfragen → Tagesplan mit Wiederholungen, verschachtelten (gemischten) Übungsblöcken, Probeschulaufgabe und Wiederholungstag; wird in späteren Sitzungen abgehakt und angepasst, optional als PDF |
 | **`schulaufgabe`** | Probeschulaufgaben (45 min) nach dem Stil der Beispielaufgaben erstellen, bearbeiten lassen, korrigieren (Punkte, keine Note) und über die Hinweis-Treppe verbessern |
 | `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Ergebnis bzw. entscheidender Schritt; nie eine komplette Lösung |
+| `lernen/interleaving.md` | Verschachteltes Lernen: erst kurz blocken, dann ähnliche Aufgabentypen und alte Themen mischen — für Lernpläne, Übungsaufgaben und Probeschulaufgaben |
 | `lernzettel/scripts/lernzettel-pdf.sh` | HTML → A4-PDF über Chrome/Chromium/Edge im Headless-Modus (für Lernzettel und Lernpläne) |
 | `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
 

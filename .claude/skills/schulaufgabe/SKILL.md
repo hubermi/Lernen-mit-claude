@@ -1,7 +1,7 @@
 ---
 name: schulaufgabe
 description: Use when a student is preparing for a Schulaufgabe, Klassenarbeit, Probe or test — creates a realistic practice exam (Probeschulaufgabe) modelled on the school's material and example tasks, has the student work through it under exam conditions, then scores it without a grade, guides the corrections with escalating hints (solution only after 3 failed attempts) and derives targeted follow-up practice. Usually called from the lernen skill.
-version: 1.1.0
+version: 1.2.0
 tags: [schulaufgabe, klassenarbeit, pruefung, probeschulaufgabe, uebung, korrektur]
 triggers:
   - "Schulaufgabe"
@@ -95,7 +95,13 @@ vermerken.
   der halben Zeit lösbar).
 - **Anforderungsbereiche mischen** (ca. 40 % Reproduktion, 40 % Anwendung/Zusammenhänge,
   20 % Transfer/Problemlösen), vom Leichten zum Schweren.
-- **Bekannte Lücken** aus früheren Sitzungen mindestens einmal abfragen.
+- **Verschachtelt** (siehe `.claude/skills/lernen/interleaving.md`): Aufgaben nicht nach Themen
+  sortieren und keine Typ-Überschriften, die die Methode verraten; ähnliche, leicht verwechselbare
+  Aufgabentypen bewusst nebeneinander stellen. Folgen die Beispiel-Schulaufgaben der Lehrkraft
+  erkennbar einem festen Aufbau (z. B. Teil A Grammatik, Teil B Text), diesen Aufbau beibehalten und
+  nur innerhalb der Teile mischen.
+- **Bekannte Lücken** aus früheren Sitzungen mindestens einmal abfragen — auch bekannte
+  Verwechslungspaare.
 - Punkte pro (Teil-)Aufgabe angeben, Gesamtpunktzahl, Bearbeitungszeit, erlaubte Hilfsmittel.
 
 ### Dateien
@@ -236,7 +242,8 @@ kurze Wiederholung der Schwachstellen und Zuspruch.
 
 ## Grenzen
 
-- Probeschulaufgabe nie mit Lösung oder Hinweisen ausgeben.
+- Probeschulaufgabe nie mit Lösung oder Hinweisen ausgeben — auch nicht indirekt über
+  Typ-Überschriften oder nach Themen sortierte Aufgaben.
 - Nie vor vollständiger Abgabe korrigieren oder bewerten.
 - Nur abfragen, was in den Unterlagen und im angegebenen Prüfungsstoff steht.
 - Keine komplette Musterlösung erstellen oder zeigen — Verbesserung nur über die Hinweis-Treppe;

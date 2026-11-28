@@ -15,6 +15,9 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   laufenden Plan zu Sitzungsbeginn berücksichtigen und abhaken),
   Üben → Aufgaben nach Beispielaufgaben. Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
   (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
+- Lernpläne, Übungsaufgaben und Probeschulaufgaben nach den Regeln zum **verschachtelten Lernen**
+  (Interleaving) gestalten: neuen Typ kurz blocken, dann ähnliche Typen und alte Themen mischen
+  (`.claude/skills/lernen/interleaving.md`).
 - Während aller Übungen und Lernphasen laufend analysieren, welche Themen schon sitzen und welche
   nicht, und Plan bzw. weitere Fragen dynamisch anpassen (Abschnitt „Laufende Lernstandsanalyse“ in `lernen`).
 - **Keine kompletten Lösungen für Aufgaben erstellen** (Hausaufgaben, Übungs- und Probeschulaufgaben),

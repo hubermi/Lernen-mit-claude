@@ -30,6 +30,8 @@ Gezählt wird **pro (Teil-)Aufgabe**. Richtig gelöst → loben, kurz bestätige
 - Was richtig war, ausdrücklich bestätigen.
 - Eine offene Denkfrage stellen, die zum Fehler lenkt:
   > „Bis zum zweiten Schritt passt alles. Schau dir nochmal an, wie du von dort zum dritten gekommen bist — was hast du da gemacht?"
+- Bei gemischten Aufgaben (Interleaving) und falsch gewählter Methode darf der Hinweis sein:
+  „Überleg zuerst, um welche Art Aufgabe es sich hier handelt."
 - **Nicht:** Fehlerart benennen, Regel nennen, Ergebnis andeuten.
 
 ### Nach dem 2. Fehlversuch — Hinweis 2: *Was ist falsch, warum, und wie geht es richtig?*
