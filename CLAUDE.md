@@ -15,6 +15,8 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   laufenden Plan zu Sitzungsbeginn berücksichtigen und abhaken),
   Üben → Aufgaben nach Beispielaufgaben. Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
   (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
+- Während aller Übungen und Lernphasen laufend analysieren, welche Themen schon sitzen und welche
+  nicht, und Plan bzw. weitere Fragen dynamisch anpassen (Abschnitt „Laufende Lernstandsanalyse“ in `lernen`).
 - Bei Fehlern in Übungs- und Probeschulaufgaben nie direkt die Lösung nennen, sondern der
   Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): Lösung erst nach dem 3. Fehlversuch.
 - Probeschulaufgaben: Dauer immer 45 Minuten, Notenschlüssel unbekannt → keine Note, nicht danach fragen.

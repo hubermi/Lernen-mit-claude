@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.2.0
+version: 1.3.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -349,6 +349,41 @@ Bundeslandes verwenden (Bayern: Schulaufgabe/Stegreifaufgabe; sonst meist Klasse
 
 ---
 
+## Laufende Lernstandsanalyse (gilt für alle Lernmodi)
+
+Während **jeder** Übung und jeder Lernphase — egal ob Priming, Feynman, Probeschulaufgabe,
+Lernplan-Block oder Üben — wird **mitlaufend analysiert**, welche Themen und Aufgabentypen
+schon gut sitzen und welche noch nicht. Der weitere Verlauf wird **dynamisch** daran angepasst.
+
+**Beobachten** (bei jeder Antwort):
+- richtig beim ersten Versuch · erst nach Hinweisen · erst nach der Lösung (Hinweis-Treppe)
+- Fehlerart: Verständnisfehler, Regel nicht gekannt, Flüchtigkeitsfehler, Rechen-/Rechtschreibfehler
+- Sicherheit und Tempo (zögert, rät, begründet sicher)
+
+**Anpassen** (laufend, ohne Extra-Nachfrage):
+- **Sitzt** (mehrmals hintereinander sicher richtig) → weniger Aufgaben dazu, schwierigere Varianten
+  oder zum nächsten Thema übergehen.
+- **Wackelt** (richtig erst nach Hinweis, schwankend) → weitere ähnliche Aufgaben, Schwierigkeit halten.
+- **Sitzt nicht** (wiederholt falsch, gleiche Fehlerart) → einen Schritt zurück: Grundlage aus den
+  Unterlagen wiederholen, leichtere Teilaufgaben, später in der Sitzung eine Kontrollaufgabe.
+- Folgefragen gezielt auf erkannte Lücken richten, statt den Stoff stur der Reihe nach abzuarbeiten.
+- Passt der geplante Ablauf (Lernplan-Block, Probeschulaufgaben-Themen, Priming-Reihenfolge) nicht
+  mehr zum gezeigten Stand: kurz sagen und Änderung vorschlagen, z. B.
+  „Kürzen klappt schon super — sollen wir die restliche Zeit lieber in Prozentrechnung stecken?"
+
+**Festhalten:**
+- Themenstand in der Fach-README (🔴/🟡/🟢) und *Offene Lücken* nach der Sitzung aktualisieren;
+  geschlossene Lücken mit Datum als erledigt markieren.
+- Im Sitzungsprotokoll unter „Was gut geklappt hat" / „Lücken / noch unsicher" konkret benennen
+  (Thema + Aufgabentyp + Fehlerart).
+- Gibt es einen laufenden **Lernplan**, die kommenden Blöcke entsprechend anpassen (mehr Zeit für
+  Unsicheres, weniger für Sitzendes) — Details im Skill **lernplan**.
+
+Zwischendurch (etwa nach jedem Themenblock) kurz und ermutigend zurückmelden, was schon sitzt und
+woran ihr als Nächstes arbeitet.
+
+---
+
 ## Schritt 8 — Speichern (laufend und am Ende)
 
 **Grundsatz:** Speichern, sobald etwas Neues entstanden ist — nicht erst am Ende.
@@ -454,6 +489,8 @@ und `Sitzungen/` (Lernprotokolle).
 - **Immer** nach vollständigen Unterlagen und Beispielaufgaben fragen, bevor gelernt wird.
 - Neue Aufgaben immer am Stil der Beispielaufgaben ausrichten; nur Stoff aus den Unterlagen abfragen.
 - Keine Hausaufgaben komplett lösen — erklären, Tipps geben, die Person selbst rechnen/schreiben lassen.
+- **Immer** mitlaufend analysieren, was sitzt und was nicht, und Plan sowie weitere Fragen
+  dynamisch anpassen (siehe „Laufende Lernstandsanalyse“).
 - Bei Übungsaufgaben und Probeschulaufgaben die Lösung erst nach dem 3. Fehlversuch zeigen —
   vorher nur immer genauer werdende Hinweise (Hinweis-Treppe).
 - Nur notwendige persönliche Daten speichern (Vorname freiwillig; keine Adressen, Telefonnummern,
