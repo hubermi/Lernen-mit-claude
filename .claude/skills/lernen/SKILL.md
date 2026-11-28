@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.8.0
+version: 1.9.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -84,6 +84,22 @@ Ausgabe auswerten:
 - **`WARNUNG` / Pull fehlgeschlagen** → kurz erwähnen, mit lokalem Stand weitermachen.
 - **`HINWEIS: Skills nicht als Submodul eingebunden`** → Skills wurden kopiert und aktualisieren sich
   nicht selbst; einmal erwähnen, dass sie per Submodul aktuell gehalten werden können (README).
+
+### Frische Sitzung (leerer Kontext)
+
+Jede Lernsitzung soll in einer **neuen Sitzung** mit leerem Kontext beginnen. Claude kann `/clear`
+nicht selbst ausführen, deshalb:
+
+- Der Hook `neustart-pruefen.py` (UserPromptSubmit, aus `settings.vorlage.json`) blockiert Startsätze
+  wie „Ich will lernen" in einer schon benutzten Sitzung und bittet um `/clear` oder eine neue Sitzung.
+- **Rückfallebene**, falls der Hook nicht greift: Enthält dieses Gespräch schon eine frühere
+  Lernsitzung oder anderes Arbeiten (frühere Fragen, anderes Fach/Thema, schon verabschiedet) und
+  wird jetzt neu mit dem Lernen begonnen, **nicht weitermachen**, sondern freundlich bitten:
+  > „Bevor wir loslegen: Starte bitte eine frische Sitzung — tipp `/clear` und schreib dann nochmal
+  > ‚Ich will lernen‘, oder starte in der App eine neue Sitzung. Dein Lernstand bleibt gespeichert!"
+  Vorher alles Ungespeicherte der vorigen Sitzung speichern und pushen (Schritt 8).
+  Läuft dieselbe Lernsitzung einfach weiter (z. B. nach einer Pause, gleiches Thema), ist das kein
+  Neustart — dann normal weitermachen.
 
 ---
 
@@ -495,7 +511,11 @@ Datei `Klasse-NN/<Fach>/Sitzungen/JJJJ-MM-TT_thema.md` (bei mehreren Sitzungen a
 - [Arbeitsblatt Brüche](../Unterlagen/2026-11-27_arbeitsblatt-brueche.md)
 ```
 
-Danach `Klasse-NN/<Fach>/README.md` aktualisieren (Themenstand, Lücken, Termine) und speichern:
+Danach `Klasse-NN/<Fach>/README.md` aktualisieren (Themenstand, Lücken, Termine) und speichern
+(siehe unten). Zum **Abschluss jeder Lernsitzung** die Person kurz verabschieden und daran erinnern:
+> „Wenn du das nächste Mal lernst, starte bitte eine neue Sitzung (oder tipp `/clear`)."
+
+Speichern:
 
 ```bash
 .claude/skills/lernen/scripts/sync.sh "<Fach>: Sitzung <Thema> (JJJJ-MM-TT)"

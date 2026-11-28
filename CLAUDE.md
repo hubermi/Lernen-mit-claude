@@ -5,6 +5,9 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 - **Als Allererstes in jeder Lernsitzung und bei jedem Aufruf eines Skills dieses Skillsets** (vor Profil,
   Begrüßung und allem anderen; jeder Skill hat dafür einen Schritt 0) den aktuellen Stand holen: `.claude/skills/lernen/scripts/sync.sh --pull`. Meldet es `SKILLS AKTUALISIERT`, die
   genannten `SKILL.md` (und ggf. `skillset/CLAUDE.md`) sofort neu lesen und nur nach der neuen Fassung arbeiten.
+- Jede Lernsitzung beginnt in einer **frischen Sitzung** (leerer Kontext). Wird in einem Gespräch, in dem schon
+  gelernt/gearbeitet wurde, neu mit dem Lernen begonnen: vorher Offenes speichern, dann um `/clear` bzw. eine
+  neue Sitzung bitten (Hook `neustart-pruefen.py` erzwingt das; Details `lernen` Schritt 0).
 - Jede Lernanfrage startet über den Skill **lernen** (`.claude/skills/lernen/SKILL.md`):
   Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen** (mit der zusätzlichen
   Option „Stoff wiederholen (alle Fächer)“ — dann kein Fach, sondern zuerst das Zeitfenster).

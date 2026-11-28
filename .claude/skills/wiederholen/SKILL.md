@@ -289,6 +289,9 @@ Unter *Verlauf* im Wiederholungsplan eine Zeile ergänzen, dann speichern:
 .claude/skills/lernen/scripts/sync.sh "Wiederholung JJJJ-MM-TT: <N> Themen"
 ```
 
+Zum Abschluss verabschieden und erinnern: „Wenn du das nächste Mal lernst, starte bitte eine neue
+Sitzung (oder tipp `/clear`)." (siehe `lernen` Schritt 0, *Frische Sitzung*)
+
 ---
 
 ## Grenzen und Regeln

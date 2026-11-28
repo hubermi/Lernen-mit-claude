@@ -19,7 +19,8 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | `lernen/interleaving.md` | Verschachteltes Lernen: erst kurz blocken, dann ähnliche Aufgabentypen und alte Themen mischen — für Lernpläne, Übungsaufgaben und Probeschulaufgaben |
 | `lernzettel/scripts/lernzettel-pdf.sh` | HTML → A4-PDF über Chrome/Chromium/Edge im Headless-Modus (für Lernzettel und Lernpläne) |
 | `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn, aktualisiert das Skills-Submodul und meldet geänderte Skills |
-| `lernen/settings.vorlage.json` | SessionStart-Hook für `.claude/settings.json` des Lernordners: holt beim Start von Claude Code automatisch den aktuellen Stand |
+| `lernen/settings.vorlage.json` | Hooks für `.claude/settings.json` des Lernordners: SessionStart holt beim Start den aktuellen Stand; UserPromptSubmit erzwingt eine frische Sitzung je Lernstart |
+| `lernen/scripts/neustart-pruefen.py` | Hook-Skript: blockiert Startsätze („Ich will lernen") in schon benutzten Sitzungen → `/clear` oder neue Sitzung |
 
 ### Lernmodi
 
@@ -44,8 +45,10 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
    echo "@skillset/CLAUDE.md" > CLAUDE.md
    git add -A && git commit -m "Lern-Skillset eingebunden" && git push
    ```
-   Damit der aktuelle Stand **immer schon beim Start** geholt wird, den SessionStart-Hook einrichten
-   (führt bei jedem Start von Claude Code `sync.sh --pull` aus, aktualisiert also Lerndaten und Skills):
+   Hooks einrichten — der **SessionStart-Hook** holt bei jedem Start von Claude Code mit `sync.sh --pull`
+   den aktuellen Stand von Lerndaten und Skills, der **UserPromptSubmit-Hook** (`neustart-pruefen.py`)
+   sorgt dafür, dass jede Lernsitzung in einer frischen Sitzung beginnt („Ich will lernen" in einer
+   schon benutzten Sitzung wird blockiert mit der Bitte um `/clear` bzw. eine neue Sitzung):
    ```bash
    cp skillset/.claude/skills/lernen/settings.vorlage.json .claude/settings.json
    git add -A && git commit -m "SessionStart-Hook: Stand beim Start holen" && git push

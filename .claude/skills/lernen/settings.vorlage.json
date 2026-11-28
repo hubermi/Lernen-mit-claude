@@ -11,6 +11,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/lernen/scripts/neustart-pruefen.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
