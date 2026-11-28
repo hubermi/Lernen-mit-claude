@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && { [ -x .claude/skills/lernen/scripts/sync.sh ] || git submodule update --init --quiet; } && .claude/skills/lernen/scripts/sync.sh --pull; true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

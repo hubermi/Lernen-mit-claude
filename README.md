@@ -18,7 +18,8 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
 | `lernen/hinweis-treppe.md` | Regel für Fehler: 1. Fehlversuch → Hinweis *wo* · 2. → genaue Erklärung · erst nach dem 3. → Ergebnis bzw. entscheidender Schritt; nie eine komplette Lösung |
 | `lernen/interleaving.md` | Verschachteltes Lernen: erst kurz blocken, dann ähnliche Aufgabentypen und alte Themen mischen — für Lernpläne, Übungsaufgaben und Probeschulaufgaben |
 | `lernzettel/scripts/lernzettel-pdf.sh` | HTML → A4-PDF über Chrome/Chromium/Edge im Headless-Modus (für Lernzettel und Lernpläne) |
-| `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn |
+| `lernen/scripts/sync.sh` | Commit + Pull (Rebase) + Push; `--pull` holt den Stand zu Sitzungsbeginn, aktualisiert das Skills-Submodul und meldet geänderte Skills |
+| `lernen/settings.vorlage.json` | SessionStart-Hook für `.claude/settings.json` des Lernordners: holt beim Start von Claude Code automatisch den aktuellen Stand |
 
 ### Lernmodi
 
@@ -42,6 +43,12 @@ gut nachvollziehbaren Ordnerstruktur abgelegt und automatisch in ein Git-Reposit
    mkdir -p .claude && ln -s ../skillset/.claude/skills .claude/skills
    echo "@skillset/CLAUDE.md" > CLAUDE.md
    git add -A && git commit -m "Lern-Skillset eingebunden" && git push
+   ```
+   Damit der aktuelle Stand **immer schon beim Start** geholt wird, den SessionStart-Hook einrichten
+   (führt bei jedem Start von Claude Code `sync.sh --pull` aus, aktualisiert also Lerndaten und Skills):
+   ```bash
+   cp skillset/.claude/skills/lernen/settings.vorlage.json .claude/settings.json
+   git add -A && git commit -m "SessionStart-Hook: Stand beim Start holen" && git push
    ```
    Auf einem weiteren Gerät nach dem Klonen: `git submodule update --init`.
    (Alternativ `.claude/` und `CLAUDE.md` einfach in den Lernordner kopieren.)

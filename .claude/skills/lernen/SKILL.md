@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.6.0
+version: 1.7.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -54,15 +54,32 @@ Das Sync-Skript liegt unter `.claude/skills/lernen/scripts/sync.sh`.
 
 ---
 
-## Schritt 0 — Aktuellen Stand holen
+## Schritt 0 — Aktuellen Stand holen (IMMER, als Allererstes)
 
-Zu Beginn jeder Sitzung:
+**Vor allem anderen** — vor der Begrüßung, vor dem Lesen von `profil.md`, auch wenn direkt ein
+anderer Skill (feynman, wiederholen, …) gewünscht wurde — den aktuellen Stand der Lerndaten **und
+des Lern-Skillsets** holen:
 
 ```bash
 .claude/skills/lernen/scripts/sync.sh --pull
 ```
 
-So sind Änderungen von anderen Geräten verfügbar. Schlägt der Pull fehl: kurz erwähnen, mit lokalem Stand weitermachen.
+Das holt Änderungen von anderen Geräten und aktualisiert die Skills (Submodul `skillset/`).
+Ist der Lernordner mit dem SessionStart-Hook eingerichtet (`settings.vorlage.json`, siehe README),
+lief das schon beim Start von Claude Code — die Ausgabe steht dann im Kontext. Trotzdem einmal
+selbst ausführen, wenn keine Ausgabe vom Sitzungsstart vorliegt oder sie älter als die laufende
+Lernsitzung ist (z. B. lange offene Sitzung).
+
+Ausgabe auswerten:
+- **`OK: Skills sind aktuell`** → weiter mit Schritt 1.
+- **`SKILLS AKTUALISIERT: … Geändert: …`** → die genannten Skills haben eine neue Fassung. **Sofort
+  neu lesen**, bevor es weitergeht: diese `SKILL.md` (zuerst `lernen`, dann die übrigen genannten,
+  die in der Sitzung gebraucht werden), bei `CLAUDE.md` auch `skillset/CLAUDE.md`, und ab jetzt nur
+  nach der neuen Fassung arbeiten — auch wenn eine ältere Fassung schon geladen war. Der Person
+  nichts davon erklären (höchstens: „Ich habe kurz die neueste Version geladen.").
+- **`WARNUNG` / Pull fehlgeschlagen** → kurz erwähnen, mit lokalem Stand weitermachen.
+- **`HINWEIS: Skills nicht als Submodul eingebunden`** → Skills wurden kopiert und aktualisieren sich
+  nicht selbst; einmal erwähnen, dass sie per Submodul aktuell gehalten werden können (README).
 
 ---
 
