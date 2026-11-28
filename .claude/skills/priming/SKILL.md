@@ -1,7 +1,7 @@
 ---
 name: priming
 description: Use when a student starts a new school topic that has not been learned yet ("neues Thema", "Priming", "das haben wir noch nicht gemacht", "nächstes Kapitel") — before reading the material, the student activates prior knowledge, builds a rough map of the topic from headings and highlights, collects their own questions and makes predictions; then works through the school material with those questions. Usually called from the lernen skill.
-version: 2.0.0
+version: 2.1.0
 tags: [priming, neuer-stoff, vorwissen, lernlandkarte, fragen, schule]
 triggers:
   - "Priming"
@@ -12,6 +12,12 @@ language: de
 ---
 
 # Priming-Skill — Neuen Stoff vorbereiten
+
+> **Schritt 0 — IMMER zuerst: aktuellen Stand holen.** Bevor dieser Skill irgendetwas anderes tut:
+> `.claude/skills/lernen/scripts/sync.sh --pull` ausführen — außer es lief in dieser Lernsitzung
+> gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
+> `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
+> `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
 
 **Idee:** Wer vor dem Lesen schon weiß, *was* ihn erwartet, und eigene Fragen im Kopf hat,
 lernt neuen Stoff schneller und merkt ihn sich besser. Das Gehirn hat dann „Haken",

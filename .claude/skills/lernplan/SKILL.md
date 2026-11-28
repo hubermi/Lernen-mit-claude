@@ -1,7 +1,7 @@
 ---
 name: lernplan
 description: Use when a student wants a study schedule up to an exam ("Lernplan", "Lernplan erstellen", "Wann lerne ich was?", "Plan bis zur Schulaufgabe", "Zeitplan zum Lernen") — asks for the topics and practice tasks, how difficult each topic feels, the exam date and the available hours on each day until the exam, then builds a day-by-day study plan (spaced repetition, interleaved practice, hard topics first, mock exam before the exam, light review on the last day), stores it as Markdown with checkboxes plus an optional printable PDF and tracks progress in later sessions. Usually called from the lernen skill.
-version: 1.1.0
+version: 1.2.0
 tags: [lernplan, zeitplan, schulaufgabe, pruefung, planung, schule]
 triggers:
   - "Lernplan"
@@ -12,6 +12,12 @@ language: de
 ---
 
 # Lernplan-Skill — Tag für Tag bis zur Schulaufgabe
+
+> **Schritt 0 — IMMER zuerst: aktuellen Stand holen.** Bevor dieser Skill irgendetwas anderes tut:
+> `.claude/skills/lernen/scripts/sync.sh --pull` ausführen — außer es lief in dieser Lernsitzung
+> gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
+> `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
+> `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
 
 **Ziel:** Ein realistischer Plan, der die verfügbare Zeit bis zur Prüfung so auf die Themen
 verteilt, dass schwierige Themen mehr Zeit bekommen, alles mehrfach mit Abstand wiederholt und

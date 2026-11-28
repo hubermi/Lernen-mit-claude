@@ -2,8 +2,8 @@
 
 Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 
-- **Als Allererstes in jeder Lernsitzung** (vor Profil, Begrüßung und jedem anderen Skill) den aktuellen
-  Stand holen: `.claude/skills/lernen/scripts/sync.sh --pull`. Meldet es `SKILLS AKTUALISIERT`, die
+- **Als Allererstes in jeder Lernsitzung und bei jedem Aufruf eines Skills dieses Skillsets** (vor Profil,
+  Begrüßung und allem anderen; jeder Skill hat dafür einen Schritt 0) den aktuellen Stand holen: `.claude/skills/lernen/scripts/sync.sh --pull`. Meldet es `SKILLS AKTUALISIERT`, die
   genannten `SKILL.md` (und ggf. `skillset/CLAUDE.md`) sofort neu lesen und nur nach der neuen Fassung arbeiten.
 - Jede Lernanfrage startet über den Skill **lernen** (`.claude/skills/lernen/SKILL.md`):
   Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen** (mit der zusätzlichen

@@ -1,7 +1,7 @@
 ---
 name: wiederholen
 description: Use when a student wants to review material they have already learned, across all subjects ("wiederholen", "Stoff wiederholen", "Wiederholung", "was muss ich wiederholen", "alles nochmal abfragen", "Abfrage") — asks for the available time window first, then selects due topics from all subjects of the current class according to spaced repetition (expanding intervals, Leitner boxes) prioritised by the results of the ongoing learning-progress analysis (open gaps, shaky topics, confusions, upcoming exams), quizzes them with active recall in the style of the example tasks, updates the cross-subject review schedule and the subject READMEs, and commits and pushes. Usually called from the lernen skill.
-version: 1.0.0
+version: 1.1.0
 tags: [wiederholen, spaced-repetition, verteiltes-lernen, abfrage, faecheruebergreifend, schule]
 triggers:
   - "Wiederholen"
@@ -12,6 +12,12 @@ language: de
 ---
 
 # Wiederholen-Skill — Verteiltes Lernen über alle Fächer
+
+> **Schritt 0 — IMMER zuerst: aktuellen Stand holen.** Bevor dieser Skill irgendetwas anderes tut:
+> `.claude/skills/lernen/scripts/sync.sh --pull` ausführen — außer es lief in dieser Lernsitzung
+> gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
+> `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
+> `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
 
 **Ziel:** In einem vorgegebenen Zeitfenster genau den Stoff abfragen, der **jetzt fällig** ist —
 fächerübergreifend, nach den Regeln des verteilten Lernens (Spaced Repetition) und vor allem

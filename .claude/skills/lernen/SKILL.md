@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.7.0
+version: 1.8.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -12,6 +12,10 @@ language: de
 ---
 
 # Lernen-Skill — Einstieg in jede Lernsitzung
+
+> **Schritt 0 — IMMER zuerst:** `.claude/skills/lernen/scripts/sync.sh --pull` ausführen und bei
+> `SKILLS AKTUALISIERT` diese und die genannten `SKILL.md` neu lesen (siehe Schritt 0). Das gilt für
+> **jeden** Skill dieses Skillsets — jeder hat denselben Schritt 0 am Anfang.
 
 Dieser Skill ist der **Startpunkt** des Lern-Skillsets. Er sorgt dafür, dass
 

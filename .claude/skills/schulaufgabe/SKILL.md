@@ -1,7 +1,7 @@
 ---
 name: schulaufgabe
 description: Use when a student is preparing for a Schulaufgabe, Klassenarbeit, Probe or test — creates a realistic practice exam (Probeschulaufgabe) modelled on the school's material and example tasks, has the student work through it under exam conditions, then scores it without a grade, guides the corrections with escalating hints (solution only after 3 failed attempts) and derives targeted follow-up practice. Usually called from the lernen skill.
-version: 1.2.0
+version: 1.3.0
 tags: [schulaufgabe, klassenarbeit, pruefung, probeschulaufgabe, uebung, korrektur]
 triggers:
   - "Schulaufgabe"
@@ -12,6 +12,12 @@ language: de
 ---
 
 # Schulaufgabe-Skill — Probeschulaufgaben erstellen und bearbeiten lassen
+
+> **Schritt 0 — IMMER zuerst: aktuellen Stand holen.** Bevor dieser Skill irgendetwas anderes tut:
+> `.claude/skills/lernen/scripts/sync.sh --pull` ausführen — außer es lief in dieser Lernsitzung
+> gerade erst (z. B. Aufruf aus `lernen`, dort Schritt 0). Meldet es `SKILLS AKTUALISIERT`, **diese
+> `SKILL.md` sofort neu lesen** (und die übrigen genannten, die gebraucht werden, ggf.
+> `skillset/CLAUDE.md`) und nur nach der neuen Fassung weiterarbeiten. Details: `lernen`, Schritt 0.
 
 Ziel: Die echte Schulaufgabe soll sich anfühlen wie die **zweite**. Die Person bearbeitet eine
 realistische Probeschulaufgabe **selbst und vollständig** — erst danach wird korrigiert.
