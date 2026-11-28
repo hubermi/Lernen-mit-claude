@@ -1,7 +1,7 @@
 ---
 name: lernen
-description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 1.5.0
+description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
+version: 1.6.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -36,7 +36,7 @@ Kurze Fragen, eine Sache nach der anderen.
         ↓ ja
 ② Schuljahr noch aktuell? ── nein ──→ Klassenwechsel
         ↓
-③ Fach abfragen  (IMMER)
+③ Fach abfragen  (IMMER) ── „Stoff wiederholen" ──→ Skill wiederholen (fächerübergreifend)
         ↓
 ④ Fachordner laden / anlegen, Kontext lesen
         ↓
@@ -44,7 +44,7 @@ Kurze Fragen, eine Sache nach der anderen.
         ↓
 ⑥ Vollständige Unterlagen + Beispielaufgaben anfordern (IMMER)
         ↓
-⑦ Lernmodus wählen → Priming · Feynman · Probeschulaufgabe · Lernzettel · Lernplan · Üben
+⑦ Lernmodus wählen → Priming · Feynman · Probeschulaufgabe · Lernzettel · Lernplan · Üben · Wiederholen
         ↓
 ⑧ Unterlagen & Protokoll speichern → commit + push
 ```
@@ -145,7 +145,13 @@ Weicht es vom Schuljahr in `profil.md` ab:
 > „Für welches Fach möchtest du heute lernen?"
 
 Als Auswahl anbieten: die Fächer, die im aktuellen Klassenordner bereits existieren
-(zuletzt genutzte zuerst), plus Freitext für ein neues Fach.
+(zuletzt genutzte zuerst), plus Freitext für ein neues Fach — und **immer zusätzlich die Option
+„Stoff wiederholen (alle Fächer)"**. Gibt es in `Klasse-NN/Wiederholung/wiederholungsplan.md`
+heute fällige Themen, die Anzahl dazuschreiben („Stoff wiederholen — 6 Themen fällig") und die
+Option bei vielen fälligen Themen als erste anbieten.
+
+Wird „Stoff wiederholen" gewählt: **kein Fach** abfragen, Schritte 4–7 entfallen — direkt den
+Skill **wiederholen** aufrufen (er fragt zuerst das Zeitfenster ab).
 
 ---
 
@@ -159,6 +165,7 @@ Als Auswahl anbieten: die Fächer, die im aktuellen Klassenordner bereits existi
 ├── profil.md                     ← Profil der Schülerin / des Schülers
 ├── Klasse-07/
 │   ├── README.md                 ← Fächerübersicht dieser Klasse
+│   ├── Wiederholung/             ← fächerübergreifend: wiederholungsplan.md + Sitzungen/ (Skill wiederholen)
 │   ├── Mathematik/
 │   │   ├── README.md             ← Fachübersicht: Themen, Stand, Lücken, Termine
 │   │   ├── Unterlagen/           ← Lernstoff der Schule (Hefteinträge, Buchseiten, Skripte, PDFs)
@@ -325,7 +332,7 @@ Gelieferte Unterlagen und Beispielaufgaben **sofort** speichern und pushen (sieh
 
 ## Schritt 7 — Lernmodus wählen
 
-Es gibt sechs Lernmodi. Den passenden vorschlagen (aus Thema, Stand in der Fach-README und
+Es gibt sieben Lernmodi. Den passenden vorschlagen (aus Thema, Stand in der Fach-README und
 Termin ableiten) und bestätigen lassen:
 
 | Modus | Wann | Wie |
@@ -336,6 +343,7 @@ Termin ableiten) und bestätigen lassen:
 | **Lernzettel** | Stoff soll kompakt zusammengefasst werden — zum Wiederholen, Ausdrucken oder Weiterleiten; oft vor einer Schulaufgabe | Skill **lernzettel** — Stoffübersicht aus den vollständigen Unterlagen als A4-PDF |
 | **Lernplan** | Prüfung steht an und die Zeit bis dahin soll eingeteilt werden | Skill **lernplan** — Themen, Übungsaufgaben, Schwierigkeit, Termin und Zeit je Tag abfragen, Tagesplan erstellen und später abhaken |
 | **Üben** | Hausaufgaben, gezieltes Training einzelner Aufgabentypen, Vokabeln | Aufgaben nach den Beispielaufgaben, schrittweise Hilfe zur Selbsthilfe, Fehler wiederholen |
+| **Stoff wiederholen** | Schon Gelerntes auffrischen — **fächerübergreifend**, wird schon bei der Fachfrage angeboten | Skill **wiederholen** — Zeitfenster abfragen, fällige Themen aller Fächer nach verteiltem Lernen (Spaced Repetition) und Lernstandsanalyse abfragen |
 
 Den gewählten Skill aufrufen und ihm den Kontext mitgeben: Profil, Fach, Thema, Pfade zu
 Unterlagen und Beispielaufgaben, offene Lücken. Die Methoden-Skills arbeiten **mit den Unterlagen
@@ -386,6 +394,11 @@ schon gut sitzen und welche noch nicht. Der weitere Verlauf wird **dynamisch** d
   (Thema + Aufgabentyp + Fehlerart).
 - Gibt es einen laufenden **Lernplan**, die kommenden Blöcke entsprechend anpassen (mehr Zeit für
   Unsicheres, weniger für Sitzendes) — Details im Skill **lernplan**.
+- **Wiederholungsplan** (`Klasse-NN/Wiederholung/wiederholungsplan.md`) nach jeder Sitzung in jedem
+  Modus aktualisieren: neu gelernte Themen eintragen, bei geübten Themen Stufe und Fälligkeit nach
+  dem Ergebnis neu setzen (sitzt → Stufe + 1 · wackelt → Stufe bleibt · sitzt nicht → Stufe 1),
+  Lücken und Verwechslungen in die Hinweis-Spalte. Regeln und Abstände: Skill **wiederholen**,
+  Schritt 2 und 6. So steuert die Lernstandsanalyse, wann ein Thema wieder abgefragt wird.
 
 Zwischendurch (etwa nach jedem Themenblock) kurz und ermutigend zurückmelden, was schon sitzt und
 woran ihr als Nächstes arbeitet.
@@ -430,6 +443,11 @@ eigenen Worten unter `Zusammenfassungen/`.
 
 Verwaltet der Skill **lernplan** in `Lernplan/` (je Prüfung eine Datei, benannt nach dem Prüfungsdatum).
 Erledigte Blöcke werden abgehakt; der Plan wird aktualisiert, nicht neu angelegt.
+
+### Wiederholungsplan
+
+Fächerübergreifend in `Klasse-NN/Wiederholung/` (Plan + `Sitzungen/`). Verwaltet der Skill
+**wiederholen**; alle anderen Modi tragen ihre Ergebnisse ein (siehe Lernstandsanalyse → Festhalten).
 
 ### Sitzungsprotokoll (am Ende jeder Sitzung)
 
@@ -478,14 +496,15 @@ nichts löschen oder zurücksetzen.
 Gymnasium · Bayern · aktuell Klasse 7 (Schuljahr 2026/27) — Details in [profil.md](profil.md)
 
 ## Klassen
-- [Klasse 7](Klasse-07/README.md) — Mathematik, Englisch, …
+- [Klasse 7](Klasse-07/README.md) — Mathematik, Englisch, … · [Wiederholungsplan](Klasse-07/Wiederholung/wiederholungsplan.md)
 
 ## Aufbau
 Pro Klassenstufe ein Ordner, darin pro Fach ein Ordner mit
 `Unterlagen/` (Lernstoff der Schule), `Beispielaufgaben/` (Original-Aufgaben),
 `Probeschulaufgaben/` (Übungs-Schulaufgaben mit Korrektur), `Zusammenfassungen/` (Merkblätter),
 `Lernzettel/` (Stoffübersichten als PDF), `Lernplan/` (Lernpläne bis zur Prüfung)
-und `Sitzungen/` (Lernprotokolle).
+und `Sitzungen/` (Lernprotokolle). Fächerübergreifend pro Klasse: `Wiederholung/`
+(Wiederholungsplan nach verteiltem Lernen und Wiederholungsprotokolle).
 ```
 
 ---
@@ -493,7 +512,8 @@ und `Sitzungen/` (Lernprotokolle).
 ## Grenzen und Regeln
 
 - **Nie** Angaben erneut abfragen, die schon in `profil.md` oder den Fach-READMEs stehen.
-- **Immer** zuerst das Fach klären — erst dann inhaltlich einsteigen.
+- **Immer** zuerst das Fach klären — erst dann inhaltlich einsteigen. Einzige Ausnahme: der
+  fächerübergreifende Modus „Stoff wiederholen" (dann zuerst das Zeitfenster).
 - **Immer** nach vollständigen Unterlagen und Beispielaufgaben fragen, bevor gelernt wird.
 - Neue Aufgaben immer am Stil der Beispielaufgaben ausrichten; nur Stoff aus den Unterlagen abfragen.
 - **Keine kompletten Lösungen für Aufgaben erstellen** — weder für Hausaufgaben noch für Übungs-

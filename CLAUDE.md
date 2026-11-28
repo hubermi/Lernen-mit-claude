@@ -3,7 +3,8 @@
 Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 
 - Jede Lernanfrage startet über den Skill **lernen** (`.claude/skills/lernen/SKILL.md`):
-  Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen**.
+  Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen** (mit der zusätzlichen
+  Option „Stoff wiederholen (alle Fächer)“ — dann kein Fach, sondern zuerst das Zeitfenster).
 - Vor dem Lernen **immer** eine Übersicht der vorhandenen Unterlagen und Beispielaufgaben zeigen,
   dann vollständige Unterlagen und Beispielaufgaben (Schulbuch, Arbeitsblätter, alte Proben)
   anfordern — immer mit der Option „Es ist schon alles da". Neue Übungsaufgaben orientieren sich
@@ -13,7 +14,10 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   Lernzettel/Stoffübersicht als PDF → **lernzettel** (nur aus den vollständigen Unterlagen),
   Lernplan bis zur Prüfung → **lernplan** (Themen, Aufgaben, Schwierigkeit, Termin, Zeit je Tag abfragen;
   laufenden Plan zu Sitzungsbeginn berücksichtigen und abhaken),
-  Üben → Aufgaben nach Beispielaufgaben. Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
+  Üben → Aufgaben nach Beispielaufgaben,
+  Stoff wiederholen (fächerübergreifend, bei der Fachfrage immer mit anbieten) → **wiederholen**
+  (zuerst Zeitfenster abfragen, dann fällige Themen aller Fächer nach verteiltem Lernen / Spaced
+  Repetition, priorisiert nach der Lernstandsanalyse; Plan in `Klasse-NN/Wiederholung/`). Alle werden aus `lernen` heraus genutzt; ihre Ergebnisse
   (Zusammenfassungen, Lücken, Protokolle) werden nach den Regeln von `lernen` gespeichert.
 - Lernpläne, Übungsaufgaben und Probeschulaufgaben nach den Regeln zum **verschachtelten Lernen**
   (Interleaving) gestalten: neuen Typ kurz blocken, dann ähnliche Typen und alte Themen mischen
@@ -26,6 +30,6 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
   Hinweis-Treppe folgen (`.claude/skills/lernen/hinweis-treppe.md`): erst nach dem 3. Fehlversuch
   Ergebnis bzw. entscheidender Schritt, nie der komplette Lösungsweg.
 - Probeschulaufgaben: Dauer immer 45 Minuten, Notenschlüssel unbekannt → keine Note, nicht danach fragen.
-- Struktur: `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Lernzettel,Lernplan,Sitzungen}/`.
+- Struktur: `Klasse-NN/Wiederholung/` (fächerübergreifend) und `Klasse-NN/<Fach>/{Unterlagen,Beispielaufgaben,Probeschulaufgaben,Zusammenfassungen,Lernzettel,Lernplan,Sitzungen}/`.
 - Nach jeder Änderung speichern und pushen: `.claude/skills/lernen/scripts/sync.sh "<Nachricht>"`.
   Nie force-pushen, nichts löschen.
