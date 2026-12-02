@@ -1,7 +1,7 @@
 ---
 name: lernen
 description: Use when a student wants to start learning or a study session ("lernen", "Lernen starten", "ich will lernen", "Hausaufgaben", "für die Arbeit üben", "lass uns lernen") — entry point of the learning skillset. Initializes the student profile (Schulart, Bundesland, Klasse) on first use, always asks for the subject first, requests the complete school material and example tasks, offers learning modes (new material → priming, understanding → feynman, exam preparation → schulaufgabe, printable study sheet as PDF → lernzettel, study schedule until the exam → lernplan, practice, cross-subject review with spaced repetition → wiederholen), stores all information and learning material in a human-readable folder structure (Klasse/Fach) and commits and pushes it to the configured Git repository.
-version: 2.1.0
+version: 2.2.0
 tags: [lernen, start, profil, initialisierung, fach, git]
 triggers:
   - "Lernen"
@@ -46,6 +46,8 @@ der Stand **aus den Dateien** gelesen, nicht aus dem Gesprächsverlauf. Details:
 ① Profil vorhanden? ── nein ──→ Initialisierung (einmalig)
         ↓ ja
 ② Schuljahr noch aktuell? ── nein ──→ Klassenwechsel
+        ↓
+②a Feedback zum Lernstand (IMMER): bisheriger Stand · Lernplan eingehalten? · was ansteht
         ↓
 ③ Fach abfragen  (IMMER) ── „Stoff wiederholen" ──→ Skill wiederholen (fächerübergreifend)
         ↓
@@ -181,6 +183,61 @@ Weicht es vom Schuljahr in `profil.md` ab:
 
 ---
 
+## Schritt 2a — Feedback zum Lernstand (IMMER, zu Beginn jeder Sitzung)
+
+Bevor nach dem Fach gefragt wird, gibt es **in jeder Sitzung** eine kurze Rückmeldung zum bisherigen
+Lernstand — **aus den Dateien**, nicht aus dem Gedächtnis. Bei der allerersten Sitzung (Profil gerade
+angelegt, noch keine Protokolle) entfällt sie; dann nur kurz sagen, dass es ab dem nächsten Mal hier
+eine Rückmeldung gibt.
+
+**Lesen** (aktueller Klassenordner, alle Fächer):
+- `Klasse-NN/<Fach>/README.md` — Themenstand 🔴/🟡/🟢, *Offene Lücken*, *Anstehende Termine*,
+- die letzten Sitzungsprotokolle je Fach und in `Klasse-NN/Wiederholung/Sitzungen/` (Datum, Ergebnis,
+  „Lücken / noch unsicher", „Weiter mit", `Status: läuft` = unterbrochen),
+- laufende Lernpläne in `<Fach>/Lernplan/` (Prüfungsdatum heute oder später): abgehakte vs. offene
+  Blöcke bis gestern, Blöcke von heute,
+- `Klasse-NN/Wiederholung/wiederholungsplan.md` — heute fällige und überfällige Themen,
+- Absprachen aus den Protokollen („morgen machen wir Prozente") und ob sie eingehalten wurden.
+
+**Rückmelden** — kurz (4–8 Sätze oder eine knappe Liste), Du-Form, altersgerecht, in dieser Reihenfolge:
+1. **Was gut läuft (wertschätzend, konkret):** Fortschritte benennen, die belegt sind — z. B. Themen,
+   die von 🟡 auf 🟢 gegangen sind, geschlossene Lücken, Aufgaben ohne Hinweise gelöst, regelmäßiges
+   Lernen, eingehaltene Lernplan-Blöcke. Kein pauschales Lob („super gemacht!") ohne Beleg.
+2. **Was noch nicht sitzt (ehrlich, kritisch):** offene Lücken, wiederkehrende Fehlerarten,
+   Themen, die wieder abgerutscht sind, überfällige Wiederholungen.
+3. **Einhaltung des Lernplans** (nur wenn ein Plan läuft): wie viele Blöcke bis gestern erledigt
+   waren (z. B. „5 von 7"), welche liegen geblieben sind, ob der Plan so noch bis zur Prüfung
+   aufgeht. Klar benennen, wenn der Rückstand kritisch wird („Wenn wir heute nicht aufholen, wird es
+   bis zur Schulaufgabe am 12.12. knapp."), und anbieten, den Plan anzupassen (Skill **lernplan**).
+   Längere Pausen ohne Lernen ebenfalls ansprechen.
+4. **Was ansteht:** nächste Prüfungen mit Tagen bis dahin, heutige Lernplan-Blöcke, fällige
+   Wiederholungen, unterbrochene Sitzungen („Weiter mit …"), offene Absprachen.
+5. **Motivierender Abschluss mit Vorschlag:** ein konkreter, erreichbarer Schritt für heute, z. B.
+   „Heute stehen Prozentaufgaben im Plan — wenn du die schaffst, bist du wieder voll im Zeitplan."
+
+**Ton:** wertschätzend und motivierend, aber ehrlich — Schwächen und Rückstände werden klar benannt,
+nicht weggelassen oder schöngeredet. Kritik immer **sachlich und auf das Lernen bezogen** (Themen,
+Fehlerarten, Plan), nie auf die Person („du bist faul"), und immer mit einem Weg nach vorn verbinden.
+Keine Note, keine Vergleiche mit anderen.
+
+Beispiel:
+> „Schön, dass du wieder da bist! Seit letzter Woche hast du richtig was geschafft: Kürzen sitzt
+> jetzt sicher, und die letzten drei Bruchaufgaben hast du ohne Hinweis gelöst. 💪
+> Ehrlich gesagt hängen wir beim Lernplan aber hinterher — von 6 Blöcken bis gestern sind 3 erledigt,
+> Prozentrechnung fehlt noch ganz. Und beim Erweitern passiert immer wieder derselbe Fehler im Nenner.
+> Die Mathe-Schulaufgabe ist in 6 Tagen, außerdem sind 4 Wiederholungen fällig.
+> Mein Vorschlag: Heute Prozentrechnung (Block von Montag nachholen) — dann bist du fast wieder im Plan."
+
+Bei vielen Fächern: die 2–3 wichtigsten Punkte (nächste Prüfung, größter Rückstand, größter
+Fortschritt) nennen, nicht jedes Fach einzeln abarbeiten. Die Fachauswahl in Schritt 3 an der
+Rückmeldung ausrichten (dringendstes Fach als erste Option). Nach der Fachwahl in Schritt 4 nur noch
+fachspezifisch ergänzen, nichts wiederholen.
+
+Die Rückmeldung im neuen Sitzungsprotokoll kurz festhalten (Abschnitt „Feedback zu Beginn",
+1–3 Stichpunkte), damit die nächste Sitzung sieht, was angesprochen wurde und ob es sich gebessert hat.
+
+---
+
 ## Schritt 3 — Fach abfragen (IMMER)
 
 **Jede Sitzung beginnt mit der Frage nach dem Fach** — auch wenn die Person schon ein Thema genannt hat
@@ -253,7 +310,8 @@ noch `**Status:** läuft`, wurde die Sitzung nicht abgeschlossen. Dann anbieten,
 weiterzumachen („Letztes Mal haben wir bei Aufgabe 4 aufgehört — weitermachen?"). Bei Ja das
 Protokoll weiterführen (gleiche Datei), bei Nein es mit dem vorhandenen Stand als `abgebrochen`
 abschließen (Lernstandsanalyse und Wiederholungsplan trotzdem nachtragen). Fasse in 1–2 Sätzen zusammen,
-wo ihr zuletzt standet, und erwähne offene Lücken oder anstehende Termine:
+wo ihr zuletzt standet, und erwähne offene Lücken oder anstehende Termine (nur, was über das
+Feedback aus Schritt 2a hinausgeht):
 
 > „Letztes Mal habt ihr Bruchrechnung geübt — beim Kürzen hat es noch gehakt. Die Schulaufgabe ist in 5 Tagen."
 
@@ -534,6 +592,9 @@ Datei `Klasse-NN/<Fach>/Sitzungen/JJJJ-MM-TT_thema.md` (bei mehreren Sitzungen a
 
 ## Weiter mit
 - Aufgabe 4 (Buch S. 55 Nr. 6) — Hinweis-Treppe: 1 Fehlversuch
+
+## Feedback zu Beginn
+- Lob: Kürzen sitzt · Kritik: Lernplan 3/6 Blöcke, Prozentrechnung offen · Ansteht: SA in 6 Tagen
 
 ## Verlauf (laufend ergänzt)
 | Zeit | Aufgabe / Schritt | Ergebnis | Versuche / Hinweisstufe | Lernstand |
