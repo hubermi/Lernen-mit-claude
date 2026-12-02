@@ -15,6 +15,9 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 - Jede Lernanfrage startet über den Skill **lernen** (`.claude/skills/lernen/SKILL.md`):
   Profil prüfen bzw. anlegen (`profil.md`), dann **immer zuerst das Fach abfragen** (mit der zusätzlichen
   Option „Stoff wiederholen (alle Fächer)“ — dann kein Fach, sondern zuerst das Zeitfenster).
+- **Zu Beginn jeder Sitzung** (vor der Fachfrage) Feedback zum bisherigen Lernstand geben — aus den
+  Dateien: was gut läuft, was noch nicht sitzt, ggf. Einhaltung des Lernplans, was ansteht.
+  Wertschätzend und motivierend, aber auch kritisch (`lernen` Schritt 2a).
 - Vor dem Lernen **immer** eine Übersicht der vorhandenen Unterlagen und Beispielaufgaben zeigen,
   dann vollständige Unterlagen und Beispielaufgaben (Schulbuch, Arbeitsblätter, alte Proben)
   anfordern — immer mit der Option „Es ist schon alles da". Neue Übungsaufgaben orientieren sich
