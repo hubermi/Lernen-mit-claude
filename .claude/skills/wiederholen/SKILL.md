@@ -191,6 +191,8 @@ Kurz (still) in den Unterlagen, Zusammenfassungen und Beispielaufgaben des Thema
 genau dazugehört und in welchem Stil gefragt wird. Gefragt wird **nur Stoff aus den Unterlagen**,
 Aufgaben im **Stil der Beispielaufgaben**. Die Hinweise aus der Lernstandsanalyse bestimmen, **was**
 abgefragt wird: bekannte Lücken und Verwechslungen gezielt, Sicheres nur stichprobenartig.
+Dabei auch die **Fachbegriffe** des Themas aus den Unterlagen notieren — sie werden mit abgefragt
+(Regeln: `lernen`, Abschnitt „Fachbegriffe beim Abfragen").
 
 ### Fragen
 
@@ -210,6 +212,9 @@ Regeln:
   zügig gehen — bei reinem Faktenwissen (Vokabel, Jahreszahl, Begriff) nach dem 2. Fehlversuch die
   Antwort nennen und mit Verweis auf die Stelle in den Unterlagen erklären; das Thema kommt dann
   in derselben Sitzung am Ende noch einmal kurz dran.
+- **Fachbegriffe einfordern:** Antworten mit den Begriffen aus den Unterlagen erwarten; inhaltlich
+  richtig, aber ohne Fachwort → nachfragen „Wie heißt das Fachwort dafür?"; je Thema mindestens eine
+  Begriffsfrage (Begriff ↔ Bedeutung).
 - Nach jeder Antwort kurze Rückmeldung (richtig / was fehlt), dann weiter — keine langen Vorträge.
 
 ### Laufende Lernstandsanalyse — hier besonders wichtig

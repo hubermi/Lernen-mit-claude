@@ -111,6 +111,7 @@ vermerken.
   nur innerhalb der Teile mischen.
 - **Bekannte Lücken** aus früheren Sitzungen mindestens einmal abfragen — auch bekannte
   Verwechslungspaare.
+- **Fachbegriffe** aus den Unterlagen abfragen bzw. bei Erklär-/Begründungsaufgaben ausdrücklich verlangen.
 - Punkte pro (Teil-)Aufgabe angeben, Gesamtpunktzahl, Bearbeitungszeit, erlaubte Hilfsmittel.
 
 ### Dateien
@@ -176,7 +177,8 @@ Für Ausdruck: Auf Wunsch zusätzlich als PDF ablegen (`aufgaben.pdf`), wenn das
 Erst **nach vollständiger Abgabe**:
 
 1. Jede (Teil-)Aufgabe nach `loesung.md` bewerten — fair, wie eine Lehrkraft: Folgefehler
-   berücksichtigen, Teilpunkte für richtige Ansätze.
+   berücksichtigen, Teilpunkte für richtige Ansätze. Fehlende oder falsche Fachbegriffe (aus den
+   Unterlagen) wie eine Lehrkraft bewerten und als eigene Fehlerart notieren.
 2. Gesamtpunkte und **Prozent** angeben. **Keine Note** — der Notenschlüssel ist nicht bekannt.
 3. **Fehleranalyse** — für jeden Fehler: Wo liegt er? Welche Art Fehler?
    (Flüchtigkeitsfehler · Verständnislücke · Aufgabenstellung missverstanden · Zeitnot)

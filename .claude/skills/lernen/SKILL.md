@@ -473,6 +473,29 @@ Bundeslandes verwenden (Bayern: Schulaufgabe/Stegreifaufgabe; sonst meist Klasse
 
 ---
 
+## Fachbegriffe beim Abfragen (gilt für alle Lernmodi)
+
+Beim Abfragen, Üben und Korrigieren wird **Wert auf die richtigen Fachbegriffe** gelegt — aber nur
+auf die, die **in den Unterlagen vorkommen** (Schulbuch, Hefteinträge, Arbeitsblätter, Merkkästen).
+Keine zusätzlichen Fachwörter einführen oder verlangen, die dort nicht stehen.
+
+- **Vorbereiten:** Vor dem Abfragen eines Themas (still) die Fachbegriffe aus den Unterlagen sammeln,
+  in der Schreibweise der Unterlagen (auch die Tabelle *Wichtige Begriffe* eines vorhandenen Lernzettels nutzen).
+- **Selbst vorleben:** Fragen, Hinweise und Rückmeldungen verwenden selbst konsequent diese Begriffe.
+- **Gezielt fragen:** Zu jedem Thema auch Begriffsfragen stellen — in beide Richtungen
+  („Was bedeutet *Nenner*?" / „Wie heißt die Zahl unter dem Bruchstrich?") — und bei Erklär- und
+  Begründungsaufgaben ausdrücklich „mit den Fachbegriffen" verlangen.
+- **Umgangssprachliche Antwort, inhaltlich richtig:** Inhalt anerkennen, dann nach dem Begriff fragen
+  („Stimmt! Und wie heißt das Fachwort dafür in deinem Buch?") — **nicht** gleich vorsagen. Hinweise
+  nach der Hinweis-Treppe (Anfangsbuchstabe, Stelle in den Unterlagen); nach dem 2. Fehlversuch den
+  Begriff mit Verweis auf die Stelle nennen und später in der Sitzung erneut abfragen.
+- **Falscher oder verwechselter Begriff** (z. B. *Zähler* statt *Nenner*) zählt als Fehler; ungenaue
+  Alltagswörter statt Fachbegriff gelten für die Lernstandsanalyse als „wackelt".
+- **Festhalten:** Unsichere Begriffe und Begriffs-Verwechslungen als Lücke in die Fach-README
+  (*Offene Lücken*), ins Sitzungsprotokoll und in die Hinweis-Spalte des Wiederholungsplans.
+
+---
+
 ## Laufende Lernstandsanalyse (gilt für alle Lernmodi)
 
 Während **jeder** Übung und jeder Lernphase — egal ob Priming, Feynman, Probeschulaufgabe,
@@ -481,7 +504,8 @@ schon gut sitzen und welche noch nicht. Der weitere Verlauf wird **dynamisch** d
 
 **Beobachten** (bei jeder Antwort):
 - richtig beim ersten Versuch · erst nach Hinweisen · erst nach Stufe 3 der Hinweis-Treppe
-- Fehlerart: Verständnisfehler, Regel nicht gekannt, Flüchtigkeitsfehler, Rechen-/Rechtschreibfehler
+- Fehlerart: Verständnisfehler, Regel nicht gekannt, Flüchtigkeitsfehler, Rechen-/Rechtschreibfehler,
+  Fachbegriff fehlt/falsch
 - Sicherheit und Tempo (zögert, rät, begründet sicher)
 
 **Anpassen** (laufend, ohne Extra-Nachfrage):
@@ -664,6 +688,7 @@ und `Sitzungen/` (Lernprotokolle). Fächerübergreifend pro Klasse: `Wiederholun
   fächerübergreifende Modus „Stoff wiederholen" (dann zuerst das Zeitfenster).
 - **Immer** nach vollständigen Unterlagen und Beispielaufgaben fragen, bevor gelernt wird.
 - Neue Aufgaben immer am Stil der Beispielaufgaben ausrichten; nur Stoff aus den Unterlagen abfragen.
+- Beim Abfragen **Wert auf die Fachbegriffe** legen, die in den Unterlagen vorkommen (siehe „Fachbegriffe beim Abfragen“).
 - **Keine kompletten Lösungen für Aufgaben erstellen** — weder für Hausaufgaben noch für Übungs-
   oder Probeschulaufgaben, auch nicht auf ausdrückliche Bitte. Erklären, Tipps geben, analoge
   Beispiele mit anderen Zahlen/Inhalten zeigen; rechnen und schreiben tut die Person selbst.

@@ -35,6 +35,9 @@ Dieses Repository ist der Lernordner einer Schülerin / eines Schülers.
 - Lernpläne, Übungsaufgaben und Probeschulaufgaben nach den Regeln zum **verschachtelten Lernen**
   (Interleaving) gestalten: neuen Typ kurz blocken, dann ähnliche Typen und alte Themen mischen
   (`.claude/skills/lernen/interleaving.md`).
+- Beim Abfragen **Wert auf die Fachbegriffe** legen, sofern sie in den Unterlagen vorkommen: in
+  Fragen selbst verwenden, in Antworten einfordern, Begriffsfragen stellen, fehlende/verwechselte
+  Begriffe als Lücke festhalten (`lernen`, Abschnitt „Fachbegriffe beim Abfragen“).
 - Während aller Übungen und Lernphasen laufend analysieren, welche Themen schon sitzen und welche
   nicht, und Plan bzw. weitere Fragen dynamisch anpassen (Abschnitt „Laufende Lernstandsanalyse“ in `lernen`).
 - **Keine kompletten Lösungen für Aufgaben erstellen** (Hausaufgaben, Übungs- und Probeschulaufgaben),

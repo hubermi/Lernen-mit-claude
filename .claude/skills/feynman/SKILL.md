@@ -99,10 +99,15 @@ Gute Fragen eines jüngeren Kindes:
 | Gegenbeispiel | „Wann darf man das **nicht** machen?" |
 | Zusammenhang | „Was hat das mit [vorherigem Unterthema] zu tun?" |
 
+**Fachbegriffe:** Die Erklärung darf einfach sein, aber die Fachbegriffe aus den Unterlagen sollen
+**vorkommen und erklärt werden** können. Fehlt ein Begriff, den die Unterlagen verwenden, danach
+fragen („Wie heißt das in deinem Buch?") statt ihn vorzusagen (Regeln: `lernen`, Abschnitt
+„Fachbegriffe beim Abfragen").
+
 **Anzeichen für eine Lücke:**
 - Floskeln („das macht man halt so", „ist einfach so")
 - Ergebnis ohne Begründung, Regel ohne Beispiel
-- Fachwort benutzt, aber nicht erklärbar
+- Fachwort benutzt, aber nicht erklärbar — oder umgekehrt: Sache erklärt, aber Fachwort aus den Unterlagen fehlt
 - Widerspruch zu den Unterlagen oder zu einem eigenen Beispiel
 - Ausweichen auf eine andere Frage — offene Fragen **freundlich erneut stellen**
 

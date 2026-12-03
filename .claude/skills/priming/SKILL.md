@@ -167,6 +167,7 @@ Lange Themen auf mehrere Sitzungen verteilen — lieber zwei Abschnitte gründli
 ## Schritt 7 — Kurzer Check und Abschluss
 
 - Eine oder zwei **einfache Aufgaben** im Stil der Beispielaufgaben (Hinweis-Treppe bei Fehlern).
+- Die wichtigsten **neuen Fachbegriffe** aus den Unterlagen kurz abfragen (Begriff ↔ Bedeutung).
 - Offene Fragen aus der Lernlandkarte bleiben sichtbar markiert — sie sind der Einstieg fürs nächste Mal.
 - Auswertung: was ist schon klar, was noch nicht.
 - Speichern (Regeln aus `lernen`, Schritt 8): Lernlandkarte aktualisieren, Sitzungsprotokoll
